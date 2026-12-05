@@ -74,19 +74,19 @@ export const APPS = [
   },
   {
     slug: 'snap-and-wind',
-    draft: true,
     name: 'Snap & Wind',
     platforms: 'iPhone',
-    kind: 'Disposable-film camera',
-    monogram: 'S&W',
+    kind: 'Film-roll camera',
+    icon: '/assets/snap-and-wind-icon-256.png', // 256px copy of the App Store artwork (artworkUrl512)
     accent: 'film',
-    summary: 'A disposable-film camera for iPhone. You take photos the way you would with a disposable film camera.',
-    // Lines sourced from the Snap & Wind privacy, terms and support pages.
+    summary: 'Shoot a roll, wait, then see. Snap & Wind turns an iPhone into a film camera. Load a roll, take the shots, and wait for them to develop.',
     facts: [
-      'No account, no sign-in, no ads, no tracking.',
-      'Photos stay on your device; iCloud backup is optional.',
-      'One optional in-app purchase: “Quicker develop”.',
+      'Load a roll, wind after every shot, and rewind at the end.',
+      'Photos come back developed after a wait. No peeking, no retakes.',
+      'A realistic camera body with tilt lighting, sounds and haptics.',
+      'Five color themes for the camera body.',
     ],
+    appStore: 'https://apps.apple.com/us/app/snap-wind/id6818291040',
     docs: {
       privacy: { legacy: ['/snap-and-wind/privacy.html', '/snap-and-wind/privacy/index.html'] },
       terms: { title: 'Terms of Use', legacy: ['/snap-and-wind/terms.html', '/snap-and-wind/terms/index.html'] },
