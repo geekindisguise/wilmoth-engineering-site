@@ -55,8 +55,8 @@ New apps need no legacy URLs and no Dockerfile change: everything lives under
 
 ### Drafts (unreleased apps)
 
-Only released apps appear on the public site. Today that's **CANnery** and
-**Doodle A Day**. An entry with `draft: true` (Lodebook, Snap & Wind,
+Only released apps appear on the public site. Today that's **CANnery**,
+**Snap & Wind**, and **Doodle A Day**. An entry with `draft: true` (Lodebook,
 Keepsake) gets no `/apps/<slug>/` pages, no listing on the home page or
 `/apps/`, no footer link and no sitemap entry. If it already has `legacy`
 URLs that App Store Connect or App Review uses, those keep serving the
@@ -88,7 +88,7 @@ the page with a 200, with a `<link rel="canonical">` pointing at the new
 | `/cannery/privacy`, `/cannery/privacy.html`, `/cannery/privacy/` | `/apps/cannery/privacy` |
 | `/cannery/support` (+ `.html`, `/`) | `/apps/cannery/support` |
 | `/lodebook/privacy`, `/lodebook/support` (+ `.html`, `/`) | none: draft, unlisted + `noindex` |
-| `/snap-and-wind/privacy`, `/terms`, `/support` (+ `.html`, `/`) | none: draft, unlisted + `noindex` |
+| `/snap-and-wind/privacy`, `/terms`, `/support` (+ `.html`, `/`) | `/apps/snap-and-wind/privacy`, `/terms`, `/support` |
 
 `/snap-and-wind/review-demo.mp4` is unchanged and still served `noindex`.
 
