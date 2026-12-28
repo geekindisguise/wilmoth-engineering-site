@@ -7,18 +7,16 @@ script (no dependencies) generates the app pages, and its output is committed.
 ## Structure
 
 ```
-index.html              Home: system hero, work, apps (detail views), off the bench, about, contact
-css/style.css           All styles; design tokens at the top (light + dark)
-js/system/              The hero drawing
-  graph.js              The EV system: parts, nets, scroll states (single source)
-  bus.js                CAN traffic: frames broadcast from each sender
-  svg.js                2D schematic renderer (phones, reduced motion, no WebGL)
-  scene.js              three.js renderer (desktop only, lazy-loaded)
-  index.js              Picks a renderer, maps scroll steps to states
-js/vendor/three.js      Minified three.js subset (tools/vendor-three.mjs)
-content/apps.mjs        Per-app data: name, platforms, facts, docs, legacy URLs
+css/tokens.css          Palette, type, spacing, motion   } canonical copies, shared with
+css/chrome.css          Base, header, footer, buttons    } jacobwilmoth.com
+css/style.css           This site's own styles
+assets/screens/<app>/   Real app captures, two widths each
+assets/og/              1200x630 crops of captures for link previews
+content/apps.mjs        Per-app data: name, platforms, facts, screenshots, docs, legacy URLs
 content/apps/<slug>/    Verbatim legal/support copy: privacy.html, terms.html, support.html
+index.html, 404.html    GENERATED
 apps/                   GENERATED: /apps/, /apps/<slug>/, /apps/<slug>/<doc>/ (released apps only)
+legal/                  GENERATED: /legal/, every released app's documents
 drafts/apps/<slug>/     GENERATED: local-only preview of draft apps. Never deployed.
 privacy.html, terms.html, cannery/, lodebook/, snap-and-wind/
                         GENERATED legacy URLs (App Store links). Do not hand-edit.
@@ -26,24 +24,29 @@ favicon.ico, favicon.svg, apple-touch-icon.png, icon-*.png, site.webmanifest
                         WE mark icons, copied from the we-brand-claude repo
                         (final/; `python3 tools/final.py --site <this repo>`)
 .dockerignore           Has a GENERATED block keeping drafts out of the image
-tools/build.mjs         Generates the above + header/apps/footer inside index.html
-tools/check-legal.mjs   Fails if any legal text or link target drifted
+tools/build.mjs         Generates every page. Home page copy is in here.
+tools/check-legal.mjs   Compares legal text and links with the pre-overhaul pages
+tools/check-url-parity.mjs  Every address in tools/baseline-urls.txt still returns 200
+tools/sync-tokens.sh    Copies tokens.css and chrome.css to a jacobwilmoth.com checkout
 tools/serve.mjs         Local preview that resolves paths exactly like the Caddyfile
 ```
 
 ## Everyday commands
 
 ```sh
-node tools/build.mjs          # regenerate app pages after editing content/
+node tools/build.mjs          # regenerate pages after editing content/
 node tools/build.mjs --check  # CI-style: exit 1 if generated files are stale
-node tools/check-legal.mjs    # legal copy still matches the pre-overhaul pages
+node tools/check-legal.mjs    # legal copy against the pre-overhaul pages
 node tools/serve.mjs 8789     # preview on http://0.0.0.0:8789/
+node tools/check-url-parity.mjs http://127.0.0.1:8789   # with the preview running
+tools/sync-tokens.sh ../jacobwilmoth.com                # after editing tokens or chrome
 ```
 
 ## Adding an app
 
 1. Add an entry to `APPS` in `content/apps.mjs` (slug, name, platforms, kind,
-   icon or monogram, summary, facts, docs).
+   icon, summary, facts, App Store link, lead and shots, docs). The build stops
+   if a released app is missing one of these. Use real captures without prices.
 2. Put its documents in `content/apps/<slug>/privacy.html` (and `terms.html`,
    `support.html` as needed). These are the `<main>` body only.
 3. `node tools/build.mjs`, then commit the generated `apps/<slug>/` files.
@@ -72,6 +75,12 @@ To release a draft: delete `draft: true`, run `node tools/build.mjs`, commit.
 
 Legal and support copy lives in `content/apps/<slug>/*.html`. The layout
 around it (header, document rail, footer) is shared and can change freely.
+In December 2026 the closing "Doodle privacy" link on the CANnery, Snap & Wind
+and Lodebook pages was changed to each app's own privacy page. That is the only
+change, but `tools/check-legal.mjs` compares with the older pages and reports it
+as a text and link difference on each of them. `tools/check-url-parity.mjs`
+checks that nothing else in those pages moved.
+
 `tools/check-legal.mjs` still compares unchanged apps with the pre-overhaul
 pages. Doodle A Day's privacy and terms were revised for version 1.1.1 on
 October 20, 2026. For those two documents the check compares the public
@@ -94,29 +103,14 @@ the page with a 200, with a `<link rel="canonical">` pointing at the new
 
 ## Design
 
-A drawing sheet rather than a dark "tech" template. Light drafting paper by
-default; dark follows the OS. Colour means what it means on a wiring diagram:
-**orange is high voltage** (as HV cabling is in every EV), **blue is CAN /
-signal**, ink is 12 V and linework. Type is Archivo (display and text, using
-its width axis) and IBM Plex Mono (annotations).
+"Night Bench": dark only, matte and flat, with one orange accent (`#f2601d`)
+for primary actions. Color otherwise comes from the app captures. Type is
+Archivo, set wide here and narrow on jacobwilmoth.com, plus B612 Mono for real
+values and IDs only. Motion is limited to short fades and is off under
+`prefers-reduced-motion`. The site ships no JavaScript.
 
-The hero is a single-line diagram of a typical EV conversion, drawn from
-`js/system/graph.js`. Scrolling walks through a real startup sequence
-(12 V wake, BMS check, K2 (−) and precharge, K1 (+) so both contactors are
-closed, drive, J1772 charge, reading the bus in CANnery). CAN frames are broadcast the way CAN works: down the
-sender's stub, then both ways along a trunk terminated with 120 Ω at each end.
-Message names in the bus trace are illustrative, and labelled that way.
-
-Performance and accessibility:
-
-- three.js loads only on wide, fine-pointer screens with WebGL, after idle,
-  and without Save-Data. Phones get the SVG (about 24 KB of JS).
-- `prefers-reduced-motion`: static SVG, every step readable, nothing animates.
-- The render loop stops when the hero is off screen or the tab is hidden.
-- The drawing is `aria-hidden`; the steps carry the same information as text.
-
-To change which three.js classes are bundled, edit `NAMES` in
-`tools/vendor-three.mjs` and rerun it (instructions at the top of the file).
+This site is about the apps and consulting. Builds, photographs and anything
+personal belong on jacobwilmoth.com.
 
 ## Hosting
 

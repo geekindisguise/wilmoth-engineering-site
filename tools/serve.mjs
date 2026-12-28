@@ -36,6 +36,12 @@ async function isFile(p) {
   try { return (await stat(p)).isFile(); } catch { return false; }
 }
 
+// Same as handle_errors in the Caddyfile: 404.html with status 404.
+async function notFound(res) {
+  res.writeHead(404, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });
+  res.end(await readFile(join(ROOT, '404.html')));
+}
+
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   let path = decodeURIComponent(url.pathname);
@@ -43,7 +49,7 @@ createServer(async (req, res) => {
     res.writeHead(301, { Location: REDIRECTS[path] + url.search });
     return res.end();
   }
-  if (BLOCKED.test(path) || DRAFT.test(path)) { res.writeHead(404); return res.end('Not found'); }
+  if (BLOCKED.test(path) || DRAFT.test(path)) return notFound(res);
 
   const base = normalize(join(ROOT, path));
   if (!base.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
@@ -57,8 +63,7 @@ createServer(async (req, res) => {
       return res.end(body);
     }
   }
-  res.writeHead(404, { 'Content-Type': 'text/plain' });
-  res.end('Not found');
+  return notFound(res);
 }).listen(PORT, HOST, () => {
   console.log(`wilmoth.engineering preview on http://${HOST}:${PORT}/`);
 });

@@ -1,55 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-site="we">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lodebook — Field notebook for mining claims | Wilmoth Engineering</title>
 <meta name="description" content="A field notebook for spots, finds, notes, and mining claims on iPhone, iPad, and Mac.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f1ede4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0d0c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&amp;family=B612+Mono&amp;display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/chrome.css">
 <link rel="stylesheet" href="/css/style.css">
-<meta name="robots" content="noindex">
 </head>
-<body class="page-app" data-accent="ore">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <a href="/" class="brand" aria-label="Wilmoth Engineering, home"><svg class="brand-mark" viewBox="8 15 48 34" width="28" height="20" aria-hidden="true"><path d="M14 24V45" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M14 45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path class="brand-mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM12.2 21a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0Z"/></svg><span class="brand-name">Wilmoth Engineering</span></a>
-    <nav class="nav" aria-label="Primary">
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="/" aria-label="Wilmoth Engineering, home"><svg viewBox="8 15 48 34" width="34" height="24" aria-hidden="true"><path d="M14 25V45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM11.7 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0Z"/></svg></a>
+    <nav class="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="/#system">System</a></li>
-        <li><a href="/#work">Work</a></li>
         <li><a href="/apps/" aria-current="page">Apps</a></li>
-        <li><a href="/#field">Off the bench</a></li>
+        <li><a href="/#consulting">Consulting</a></li>
+        <li><a href="/#support">Support</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
+    </nav>
+    <nav class="sites" aria-label="Sites">
+      <a href="https://jacobwilmoth.com/">Jacob Wilmoth</a><span aria-hidden="true">/</span><a href="/" aria-current="true">Wilmoth Engineering</a>
     </nav>
   </div>
 </header>
 
-<p class="draft-flag mono wrap">Draft · not published · local preview only</p>
-<main id="main" class="app-page wrap">
-  <p class="crumbs mono"><a href="/apps/">Apps</a> / Lodebook</p>
-  <section class="app-hero">
-    <span class="app-icon app-icon--mono" data-accent="ore" data-len="2" style="--size:120px" aria-hidden="true">Lb</span>
+<p class="draft-flag wrap">Draft, not published. Local preview only.</p>
+<main id="main" class="wrap">
+  <header class="app-top">
+    <span class="app-icon app-icon--mono" style="--size:96px" aria-hidden="true">Lb</span>
     <div>
-      <p class="kicker">Field notebook for mining claims · iPhone, iPad &amp; Mac</p>
       <h1>Lodebook</h1>
-      <p class="lede">A field notebook for spots, finds, notes, and mining claims on iPhone, iPad, and Mac.</p>
-      
+      <p class="kind">Field notebook for mining claims for iPhone, iPad &amp; Mac</p>
     </div>
-  </section>
+    
+  </header>
+  <p class="app-sum">A field notebook for spots, finds, notes, and mining claims on iPhone, iPad, and Mac.</p>
 
-  <section class="app-spec" aria-labelledby="spec-h">
-    <h2 id="spec-h" class="cell-label">What it does</h2>
+  <section class="features" aria-labelledby="spec-h">
+    <h2 id="spec-h">What it does</h2>
     <ul class="spec-list">
       <li>Spots, finds, field notes, and Lode, Placer, Mill site or Tunnel site claims.</li>
       <li>Satellite, USGS topographic, lidar relief and public-land layers.</li>
@@ -58,49 +60,43 @@
     </ul>
   </section>
 
-  <section class="app-docs" aria-labelledby="docs-h">
-    <h2 id="docs-h" class="cell-label">Documents</h2>
-    <ul class="doc-cards">
-      <li><a href="/drafts/apps/lodebook/privacy"><span class="doc-card-title">Privacy Policy</span><span class="doc-card-url mono">wilmoth.engineering/<wbr>apps/<wbr>lodebook/<wbr>privacy</span></a></li>
-      <li><a href="/drafts/apps/lodebook/support"><span class="doc-card-title">Support</span><span class="doc-card-url mono">wilmoth.engineering/<wbr>apps/<wbr>lodebook/<wbr>support</span></a></li>
+  <section class="features" aria-labelledby="docs-h">
+    <h2 id="docs-h">Documents and support</h2>
+    <ul class="doc-links">
+      <li><a href="/drafts/apps/lodebook/privacy">Privacy Policy</a></li>
+      <li><a href="/drafts/apps/lodebook/support">Support</a></li>
     </ul>
   </section>
 </main>
 
-<footer class="colophon">
+<footer class="foot">
   <div class="wrap">
-    <div class="colophon-grid">
-      <div class="colophon-cell colophon-firm">
-        <p class="cell-label">Firm</p>
-        <p class="colophon-name">Wilmoth Engineering, LLC</p>
-        <p><a href="mailto:hello@wilmoth.engineering">hello@wilmoth.engineering</a></p>
-      </div>
-      <div class="colophon-cell colophon-dir">
-        <p class="cell-label">Apps · privacy, terms &amp; support</p>
-        <ul class="dir">
-          <li>
-            <a class="dir-app" href="/apps/cannery/">CANnery</a>
-            <span class="dir-docs"><a href="/apps/cannery/privacy">Privacy</a><a href="/apps/cannery/support">Support</a></span>
-          </li>
-          <li>
-            <a class="dir-app" href="/apps/snap-and-wind/">Snap &amp; Wind</a>
-            <span class="dir-docs"><a href="/apps/snap-and-wind/privacy">Privacy</a><a href="/apps/snap-and-wind/terms">Terms</a><a href="/apps/snap-and-wind/support">Support</a></span>
-          </li>
-          <li>
-            <a class="dir-app" href="/apps/doodle-a-day/">Doodle A Day</a>
-            <span class="dir-docs"><a href="/apps/doodle-a-day/privacy">Privacy</a><a href="/apps/doodle-a-day/terms">Terms</a><a href="/apps/doodle-a-day/support">Support</a></span>
-          </li>
+    <div class="foot-grid">
+      <div>
+        <h2>Wilmoth Engineering</h2>
+        <ul>
+          <li><a href="/apps/">Apps</a></li>
+          <li><a href="/#consulting">Consulting</a></li>
+          <li><a href="/#support">Support</a></li>
+          <li><a href="/legal/">Privacy and terms</a></li>
         </ul>
       </div>
-      <div class="colophon-cell">
-        <p class="cell-label">Elsewhere</p>
-        <ul class="plain">
-          <li><a href="https://jacobwilmoth.com" rel="noopener">Photography · jacobwilmoth.com</a></li>
-          <li><a href="https://evengineeringlab.com" rel="noopener">EV Engineering Lab · evengineeringlab.com</a></li>
+      <div>
+        <h2>Jacob Wilmoth</h2>
+        <ul>
+          <li><a href="https://jacobwilmoth.com/builds/">Builds</a></li>
+          <li><a href="https://jacobwilmoth.com/photographs/">Photographs</a></li>
+          <li><a href="https://jacobwilmoth.com/about/">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@wilmoth.engineering">hello@wilmoth.engineering</a></li>
         </ul>
       </div>
     </div>
-    <p class="colophon-copy">&copy; 2026 Wilmoth.Engineering. All rights reserved.</p>
+    <p class="foot-legal">&copy; 2026 Wilmoth Engineering, LLC. All rights reserved. Made by Jacob Wilmoth.</p>
   </div>
 </footer>
 </body>
