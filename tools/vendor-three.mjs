@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Rebuilds js/vendor/three.js: a tree-shaken, minified subset of three.js with
-// only what js/bench.js uses. The site has no build step for JavaScript; run
-// this by hand when bench.js needs a class that isn't in NAMES yet.
+// only what js/bench.js and js/field.js use. The site has no build step for
+// JavaScript; run this by hand when they need a class that isn't in NAMES yet.
 //
 //   mkdir -p /tmp/three-build && npm install --prefix /tmp/three-build three@0.186.1 esbuild
 //   node tools/vendor-three.mjs /tmp/three-build/node_modules
@@ -17,8 +17,9 @@ const NAMES = [
   'RepeatWrapping', 'DoubleSide', 'Scene', 'Group', 'Mesh', 'InstancedMesh', 'Object3D', 'Fog',
   'PerspectiveCamera', 'HemisphereLight', 'SpotLight', 'PointLight',
   'BoxGeometry', 'CylinderGeometry', 'SphereGeometry', 'TorusGeometry', 'PlaneGeometry', 'TubeGeometry',
-  'ExtrudeGeometry', 'ShapeGeometry', 'Shape', 'CatmullRomCurve3',
-  'MeshStandardMaterial', 'MeshBasicMaterial', 'Texture', 'CanvasTexture',
+  'ExtrudeGeometry', 'ShapeGeometry', 'LatheGeometry', 'BufferGeometry', 'BufferAttribute',
+  'Shape', 'Path', 'CatmullRomCurve3', 'Box3', 'Matrix4',
+  'MeshStandardMaterial', 'MeshBasicMaterial', 'ShaderMaterial', 'Texture', 'CanvasTexture',
   'Color', 'Vector2', 'Vector3', 'Plane', 'Raycaster', 'MathUtils',
 ];
 

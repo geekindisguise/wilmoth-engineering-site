@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EVs &amp; Projects | Wilmoth Engineering</title>
+<title>Projects | Wilmoth Engineering</title>
 <meta name="description" content="Rosie, an electric 1978 VW Beetle, Wall-E, an electric 1996 Subaru Outback, and a J1772 charge controller built from the ground up.">
 <link rel="canonical" href="https://wilmoth.engineering/projects/">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0d0c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wilmoth Engineering">
-<meta property="og:title" content="EVs &amp; Projects | Wilmoth Engineering">
+<meta property="og:title" content="Projects | Wilmoth Engineering">
 <meta property="og:description" content="Rosie, an electric 1978 VW Beetle, Wall-E, an electric 1996 Subaru Outback, and a J1772 charge controller built from the ground up.">
 <meta property="og:url" content="https://wilmoth.engineering/projects/">
 <meta property="og:image" content="https://wilmoth.engineering/assets/og/rosie.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rosie, a red 1978 VW Beetle convertible, parked in the rain at dusk with one headlight glaring, a skull lit orange behind the windshield and fog on the hills">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EVs &amp; Projects | Wilmoth Engineering">
+<meta name="twitter:title" content="Projects | Wilmoth Engineering">
 <meta name="twitter:description" content="Rosie, an electric 1978 VW Beetle, Wall-E, an electric 1996 Subaru Outback, and a J1772 charge controller built from the ground up.">
 <meta name="twitter:image" content="https://wilmoth.engineering/assets/og/rosie.jpg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -31,6 +31,8 @@
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/chrome.css">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="modulepreload" href="/js/vendor/three.js">
+<script type="module" src="/js/bench.js"></script>
 <script src="/js/diagram.js" defer></script>
 </head>
 <body>
@@ -41,7 +43,7 @@
     <nav class="site-nav" aria-label="Primary">
       <ul>
         <li><a href="/apps/">Apps</a></li>
-        <li><a href="/projects/" aria-current="page">EVs &amp; Projects</a></li>
+        <li><a href="/projects/" aria-current="page">Projects</a></li>
         <li><a href="/#consulting">Consulting</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
@@ -50,11 +52,46 @@
 </header>
 
 <main id="main">
-  <header class="wrap page-head">
-    <h1>EVs &amp; Projects</h1>
+  <header class="wrap page-head page-head--split">
+    <h1>Projects</h1>
     <p class="lede">Two electric cars I own, maintain and drive daily, and a charge controller I&rsquo;m building from the ground up. I didn&rsquo;t do the original conversions. Keeping the cars on the road and improving them is my part.</p>
-    <nav aria-label="On this page"><ul class="on-page"><li><a href="#rosie">Rosie</a></li><li><a href="#wall-e">Wall-E</a></li><li><a href="#j1772">J1772 controller</a></li><li><a href="#lab">EV Engineering Lab</a></li></ul></nav>
+    <nav aria-label="On this page"><ul class="on-page"><li><a href="#bench">3D bench</a></li><li><a href="#rosie">Rosie</a></li><li><a href="#wall-e">Wall-E</a></li><li><a href="#j1772">J1772 controller</a></li><li><a href="#lab">EV Engineering Lab</a></li></ul></nav>
   </header>
+
+  <section class="bench" id="bench" aria-labelledby="bench-h">
+    <div class="wrap bench-head">
+      <h2 id="bench-h">An electric drive system in 3D</h2>
+      <p>This is a typical system, not Rosie or Wall-E. Change its state, open the cases, or pick a part.</p>
+    </div>
+    <div class="bench-stage">
+      <div class="bench-view" id="bench-view">
+        <img class="bench-still" src="/assets/bench/bench-1600.webp" width="1600" height="860" alt="A 3D drawing of a typical electric car drive system on a dark bench: battery pack, fuse and contactors on copper busbars, motor controller, motor, charger and J1772 inlet, joined by orange high-voltage cables" fetchpriority="high">
+      </div>
+      <aside class="bench-part" id="bench-part" aria-live="polite" hidden>
+        <h3></h3>
+        <p></p>
+        <a href="/projects/" hidden></a>
+        <button type="button" aria-label="Close and go back">Back</button>
+      </aside>
+    </div>
+    <div class="bench-bar">
+      <div class="wrap">
+        <div class="bench-states" role="group" aria-label="System state">
+          <button type="button" data-state="off" aria-pressed="false">Off</button>
+          <button type="button" data-state="pre" aria-pressed="false">Precharge</button>
+          <button type="button" data-state="drive" aria-pressed="true">Drive</button>
+          <button type="button" data-state="charge" aria-pressed="false">Charge</button>
+          <button type="button" data-state="signals" aria-pressed="false">Signals</button>
+          <button type="button" data-state="service" aria-pressed="false">Service</button>
+        </div>
+        <p class="bench-note" id="bench-note" aria-live="polite"></p>
+        <div class="bench-tools">
+          <button type="button" data-lids aria-pressed="false">Open the cases</button>
+          <button type="button" data-reset>Reset view</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <article class="wrap project" id="rosie" aria-labelledby="rosie-h">
     <div class="project-top">
@@ -68,7 +105,7 @@
         <p>Rosie is my red Beetle and one of my two daily drivers. Someone else did the electric conversion. I own and maintain the car.</p>
         <p>Rosie is also the test bed for my <a href="#j1772">J1772 charge controller</a>.</p>
       </div>
-      <figure class="project-photo"><img src="/assets/projects/dsc06881-960.webp" srcset="/assets/projects/dsc06881-960.webp 640w, /assets/projects/dsc06881-1600.webp 1067w, /assets/projects/dsc06881-2400.webp 1600w, /assets/projects/dsc06881-3200.webp 2133w" sizes="(max-width: 860px) 92vw, 760px" width="2133" height="3200" alt="Rosie, a red 1978 VW Beetle convertible, parked in the rain at dusk with one headlight glaring, a skull lit orange behind the windshield and fog on the hills" fetchpriority="high" decoding="async"></figure>
+      <figure class="project-photo"><img src="/assets/projects/dsc06881-960.webp" srcset="/assets/projects/dsc06881-960.webp 640w, /assets/projects/dsc06881-1600.webp 1067w, /assets/projects/dsc06881-2400.webp 1600w, /assets/projects/dsc06881-3200.webp 2133w" sizes="(max-width: 860px) 92vw, 760px" width="2133" height="3200" alt="Rosie, a red 1978 VW Beetle convertible, parked in the rain at dusk with one headlight glaring, a skull lit orange behind the windshield and fog on the hills" loading="lazy" decoding="async"></figure>
     </div>
 
     <section class="system" id="power-up" aria-labelledby="sys-h">
@@ -132,7 +169,7 @@
           <li><h4><button type="button" data-step="service" aria-controls="step-service">Service</button></h4><p id="step-service">Pulling the service disconnect opens the high-voltage path ahead of the fuse, whatever the contactors are doing. It comes out before anyone works on the high-voltage side.</p></li>
         </ol>
       </div>
-      <p class="muted small">This is simplified. It shows what connects to what, not where parts sit in the car, and it leaves out control wiring, ratings and part numbers. There is a <a href="/#bench">3D bench of a typical system</a> on the home page.</p>
+      <p class="muted small">This is simplified. It shows what connects to what, not where parts sit in the car, and it leaves out control wiring, ratings and part numbers. The <a href="#bench">3D bench</a> above shows the same parts in a typical system.</p>
     </section>
   </article>
 
@@ -182,7 +219,7 @@
         </ul>
       </div>
       <div>
-        <h2>EVs &amp; Projects</h2>
+        <h2>Projects</h2>
         <ul>
           <li><a href="/projects/#rosie">Rosie</a></li>
           <li><a href="/projects/#wall-e">Wall-E</a></li>

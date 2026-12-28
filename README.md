@@ -10,14 +10,16 @@ script (no dependencies) generates the app pages, and its output is committed.
 css/tokens.css          Palette, type, spacing. Canonical copy, shared with jacobwilmoth.com
 css/chrome.css          Base, header, footer, buttons
 css/style.css           Page styles
-js/bench.js             The 3D bench on the home page (three.js)
+js/field.js             The circuit board behind the home page hero and apps (three.js)
+js/bench.js             The 3D bench on /projects/ (three.js)
+js/bench-kit.js         Its parts bin: materials, fasteners, connectors, cables
 js/diagram.js           Step buttons for Rosie's drawing on /projects/
 js/vendor/three.js      Local three.js subset, built by tools/vendor-three.mjs
 content/rosie.mjs       Rosie's drawing: step texts and SVG
-assets/bench/           Still of the 3D bench, shown without WebGL or JavaScript
+assets/bench/           Still of the 3D bench on /projects/, shown without WebGL or JavaScript
 assets/projects/        Rosie's photo, copied from jacobwilmoth.com
 assets/screens/<app>/   Real app captures, two widths each
-assets/og/              1200x630 crops of captures for link previews
+assets/og/              1200x630 pictures for link previews
 content/apps.mjs        Per-app data: name, platforms, facts, screenshots, docs, legacy URLs
 content/apps/<slug>/    Verbatim legal/support copy: privacy.html, terms.html, support.html
 index.html, 404.html    GENERATED
@@ -35,7 +37,7 @@ tools/build.mjs         Generates every page. Home page copy is in here.
 tools/check-legal.mjs   Compares legal text and links with the pre-overhaul pages
 tools/check-url-parity.mjs  Every address in tools/baseline-urls.txt still returns 200
 tools/sync-tokens.sh    Copies tokens.css to a jacobwilmoth.com checkout
-tools/vendor-three.mjs  Rebuilds js/vendor/three.js when bench.js needs another class
+tools/vendor-three.mjs  Rebuilds js/vendor/three.js when a scene needs another class
 tools/serve.mjs         Local preview that resolves paths exactly like the Caddyfile
 ```
 
@@ -121,10 +123,18 @@ links to the other once, in the footer. There is no shared header or switcher.
 
 **The bench** (`js/bench.js`) is a typical EV drive system, not Rosie or Wall-E.
 It is an illustration, so it must never show made-up values: no voltages, part
-numbers, CAN IDs or traces. The device screens are real app captures. It must
-not take over the wheel or a vertical swipe. Under `prefers-reduced-motion` it
+numbers, CAN IDs or traces. The laptop's screen is a real CANnery capture, and
+it is the only app on the bench. Every cable ends in a connector, a gland or a
+lug from `js/bench-kit.js`; never run a wire straight into a box. It must not
+take over the wheel or a vertical swipe. Under `prefers-reduced-motion` it
 stays still until someone uses it. After changing how it looks, redo
-`assets/bench/bench-1600.webp` and `assets/og/bench.jpg` from a screenshot.
+`assets/bench/bench-1600.webp` from a 1600x860 screenshot of the view, without
+labels.
+
+**The backdrop** (`js/field.js`) is decoration behind the home page hero and
+apps. Keep it dark enough that the words always win. It never listens to the
+wheel or blocks a touch, and it draws one still frame under `prefers-reduced-motion`. After
+changing it, redo `assets/og/home.jpg`.
 
 **Rosie and Wall-E:** Jacob owns and maintains both. He did not do the original
 electric conversions, so no copy may say or imply that he did.
