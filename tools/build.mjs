@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Generates every page of the site from content/apps.mjs and
-// content/apps/<slug>/*.html: home, apps index, app pages, legal and support
+// content/apps/<slug>/*.html: home, projects, apps index, app pages, legal and support
 // documents, /legal/, 404 and the legacy URLs. Output is committed; the deployed site is still plain static files.
 //
 //   node tools/build.mjs          # write files
@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { APPS, DOC_TITLES } from '../content/apps.mjs';
+import { STEPS, diagram } from '../content/rosie.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://wilmoth.engineering';
@@ -39,8 +40,8 @@ const ICONS = `<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">`;
 
-// image: a 1200x630 crop of a real capture in assets/og/.
-function head({ title, description, canonical, noindex, image }) {
+// image: a 1200x630 picture in assets/og/.
+function head({ title, description, canonical, noindex, image, scripts = '' }) {
   const social = noindex || !canonical ? '' : `<meta property="og:type" content="website">
 <meta property="og:site_name" content="Wilmoth Engineering">
 <meta property="og:title" content="${esc(title)}">
@@ -70,12 +71,11 @@ ${social}${ICONS}
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/chrome.css">
 <link rel="stylesheet" href="/css/style.css">
-</head>`;
+${scripts}</head>`;
 }
 
 // The WE mark: one PCB trace (the W's right leg is the E's spine) starting at
-// a via. Drawn lighter than the icon so its lines match the aperture mark on
-// jacobwilmoth.com: both come out near 1.9px in the header.
+// a via.
 const MARK = `<svg viewBox="8 15 48 34" width="34" height="24" aria-hidden="true"><path d="M14 25V45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM11.7 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0Z"/></svg>`;
 
 function header(current) {
@@ -84,17 +84,14 @@ function header(current) {
   return `<a class="skip-link" href="#main">Skip to content</a>
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="mark" href="/" aria-label="Wilmoth Engineering, home">${MARK}</a>
+    <a class="brand" href="/">${MARK}<span>Wilmoth Engineering</span></a>
     <nav class="site-nav" aria-label="Primary">
       <ul>
         ${item('/apps/', 'Apps', 'apps')}
+        ${item('/projects/', 'EVs &amp; Projects', 'projects')}
         ${item('/#consulting', 'Consulting', 'consulting')}
-        ${item('/#support', 'Support', 'support')}
         ${item('/#contact', 'Contact', 'contact')}
       </ul>
-    </nav>
-    <nav class="sites" aria-label="Sites">
-      <a href="${JW}/">Jacob Wilmoth</a><span aria-hidden="true">/</span><a href="/" aria-current="true">Wilmoth Engineering</a>
     </nav>
   </div>
 </header>`;
@@ -130,31 +127,31 @@ function footer() {
   return `<footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
+      <p class="foot-firm">${MARK}<span>Wilmoth Engineering, LLC<br>Made by Jacob Wilmoth</span></p>
       <div>
-        <h2>Wilmoth Engineering</h2>
+        <h2>Apps</h2>
         <ul>
-          <li><a href="/apps/">Apps</a></li>
-          <li><a href="/#consulting">Consulting</a></li>
+          ${published.map(app => `<li><a href="${appUrl(app)}">${esc(app.name)}</a></li>`).join('\n          ')}
+        </ul>
+      </div>
+      <div>
+        <h2>EVs &amp; Projects</h2>
+        <ul>
+          <li><a href="/projects/#rosie">Rosie</a></li>
+          <li><a href="/projects/#wall-e">Wall-E</a></li>
+          <li><a href="/projects/#j1772">J1772 controller</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
           <li><a href="/#support">Support</a></li>
           <li><a href="/legal/">Privacy and terms</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Jacob Wilmoth</h2>
-        <ul>
-          <li><a href="${JW}/builds/">Builds</a></li>
-          <li><a href="${JW}/photographs/">Photographs</a></li>
-          <li><a href="${JW}/about/">About</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
           <li><a href="mailto:hello@wilmoth.engineering">hello@wilmoth.engineering</a></li>
         </ul>
       </div>
     </div>
-    <p class="foot-legal">&copy; 2026 Wilmoth Engineering, LLC. All rights reserved. Made by Jacob Wilmoth.</p>
+    <p class="foot-legal"><span>&copy; 2026 Wilmoth Engineering, LLC. All rights reserved.</span><a href="${JW}/">Photography by Jacob Wilmoth at jacobwilmoth.com</a></p>
   </div>
 </footer>`;
 }
@@ -172,41 +169,78 @@ ${footer()}
 
 // ---------------------------------------------------------------- pages
 
+const ROSIE_ALT = 'Rosie, a red 1978 VW Beetle convertible, parked in the rain at dusk with one headlight glaring, a skull lit orange behind the windshield and fog on the hills';
+// Rosie's photo is copied from jacobwilmoth.com. Sizes are named by long edge.
+const rosiePhoto = (sizes, eager = false) => `<img src="/assets/projects/dsc06881-960.webp" srcset="${[960, 1600, 2400, 3200].map(e => `/assets/projects/dsc06881-${e}.webp ${Math.round(2133 * e / 3200)}w`).join(', ')}" sizes="${sizes}" width="2133" height="3200" alt="${ROSIE_ALT}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+
+// The 3D bench (js/bench.js). The still image underneath is a render of the
+// same scene, for browsers without WebGL or JavaScript.
+const BENCH_STATES = [['off', 'Off'], ['pre', 'Precharge'], ['drive', 'Drive'], ['charge', 'Charge'], ['signals', 'Signals'], ['service', 'Service']];
+
 function homePage() {
-  const [cannery] = published.filter(a => a.slug === 'cannery');
-  const doodle = published.find(a => a.slug === 'doodle-a-day');
-  const snap = published.find(a => a.slug === 'snap-and-wind');
-  const title = 'Wilmoth Engineering: apps and electrical engineering';
-  const description = 'A small studio by Jacob Wilmoth. Native apps for Mac, iPad and iPhone, including the CANnery CAN bus analyzer, and remote electrical and embedded consulting.';
-  return page(head({ title, description, canonical: '/', image: imageOf(cannery) }), '', `<main id="main">
-  <section class="front wrap" aria-labelledby="front-h">
-    <div>
-      <h1 id="front-h">Apps and electrical engineering from one small studio</h1>
-      <p class="lede">Native apps for Mac, iPad and iPhone, and electrical and embedded work for clients. Made by <a href="${JW}/">Jacob Wilmoth</a>.</p>
-      <p class="btn-row"><a class="btn btn-primary" href="${appUrl(cannery)}">See CANnery</a><a class="btn" href="#consulting">Consulting</a></p>
+  const title = 'Wilmoth Engineering: apps, EVs and engineering projects';
+  const description = 'A one-person studio by Jacob Wilmoth: native apps for Mac, iPad and iPhone, two electric cars, a J1772 charge controller, and electrical and embedded consulting.';
+  return page(head({
+    title, description, canonical: '/', image: { name: 'bench', alt: 'A 3D drawing of an electric car drive system on a dark bench, with a laptop and two phones running the apps' },
+    scripts: '<link rel="modulepreload" href="/js/vendor/three.js">\n<script type="module" src="/js/bench.js"></script>\n',
+  }), '', `<main id="main">
+  <section class="bench" id="bench" aria-labelledby="front-h">
+    <div class="bench-view" id="bench-view">
+      <img class="bench-still" src="/assets/bench/bench-1600.webp" width="1600" height="640" alt="" fetchpriority="high">
     </div>
-    <ul class="front-apps" aria-label="Apps">
-      ${published.slice(0, 3).map(app => `<li><a href="${appUrl(app)}">${appIcon(app, 64)}<span><strong>${esc(app.name)}</strong><span>${esc(app.kind)}</span><span>${esc(app.platforms)}</span></span></a></li>`).join('\n      ')}
+    <div class="bench-over wrap">
+      <div class="bench-copy">
+        <h1 id="front-h">Apps, EVs and engineering projects</h1>
+        <p class="lede">A one-person studio. Native apps for Mac, iPad and iPhone, two electric cars kept on the road, and hardware built from the ground up.</p>
+        <p class="btn-row"><a class="btn btn-primary" href="/apps/">Apps</a><a class="btn" href="/projects/">EVs &amp; Projects</a></p>
+      </div>
+      <aside class="bench-part" id="bench-part" aria-live="polite" hidden>
+        <h2></h2>
+        <p></p>
+        <a href="/projects/" hidden></a>
+        <button type="button" aria-label="Close and go back">Back</button>
+      </aside>
+    </div>
+    <div class="bench-bar">
+      <div class="wrap">
+        <div class="bench-states" role="group" aria-label="System state">
+          ${BENCH_STATES.map(([id, label]) => `<button type="button" data-state="${id}" aria-pressed="${id === 'drive'}">${label}</button>`).join('\n          ')}
+        </div>
+        <p class="bench-note" id="bench-note" aria-live="polite"></p>
+        <div class="bench-tools">
+          <button type="button" data-lids aria-pressed="false">Open the cases</button>
+          <button type="button" data-reset>Reset view</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap home-apps" id="apps" aria-labelledby="apps-h">
+    <h2 class="sr-only" id="apps-h">Apps</h2>
+    <ul class="shelf">
+      ${published.slice(0, 3).map(app => `<li><a href="${appUrl(app)}">
+        <span class="shelf-head">${appIcon(app, 60)}<span><strong>${esc(app.name)}</strong><span>${esc(app.kind)}</span><span>${esc(app.platforms)}</span></span></span>
+        <img class="shelf-shot" src="/assets/screens/${app.lead.file}-${app.lead.widths[0]}.webp" width="${app.lead.w}" height="${app.lead.h}" alt="${esc(app.lead.alt)}" loading="lazy" decoding="async">
+      </a></li>`).join('\n      ')}
     </ul>
-    ${shot(cannery.lead, { sizes: '(max-width: 860px) 92vw, 840px', eager: true })}
+    <p class="more"><a href="/apps/">What each app does, with App Store links</a></p>
   </section>
 
-  <section class="section wrap pair" aria-labelledby="doodle-h">
-    <div class="pair-copy">
-      <h2 id="doodle-h">${esc(doodle.name)}</h2>
-      <p>${esc(doodle.summary)}</p>
-      <p class="more"><a href="${appUrl(doodle)}">More about ${esc(doodle.name)}</a></p>
-    </div>
-    ${shot(doodle.lead, { sizes: '(max-width: 860px) 92vw, 720px' })}
-  </section>
-
-  <section class="section wrap pair pair--flip" aria-labelledby="snap-h">
-    <div class="pair-copy">
-      <h2 id="snap-h">${esc(snap.name)}</h2>
-      <p>${esc(snap.summary)}</p>
-      <p class="more"><a href="${appUrl(snap)}">More about ${esc(snap.name)}</a></p>
-    </div>
-    ${shot(snap.lead, { sizes: '(max-width: 860px) 92vw, 720px' })}
+  <section class="wrap home-evs" id="evs" aria-labelledby="evs-h">
+    <header>
+      <h2 id="evs-h">EVs &amp; Projects</h2>
+      <p class="lede">Two electric cars I own, maintain and drive daily, and the hardware I&rsquo;m building around them.</p>
+    </header>
+    <a class="ev-photo" href="/projects/#rosie">
+      ${rosiePhoto('(max-width: 860px) 92vw, 800px')}
+      <span><strong>Rosie</strong>1978 VW Beetle, electric</span>
+    </a>
+    <ul class="ev-list">
+      <li><a href="/projects/#wall-e"><strong>Wall-E</strong><span>1996 Subaru Outback, electric. The test bed for a custom dashboard and telematics.</span></a></li>
+      <li><a href="/projects/#j1772"><strong>J1772 controller</strong><span>A charge controller of my own design, prototype proven, tested on Rosie.</span></a></li>
+      <li><a href="/projects/#power-up"><strong>How Rosie powers up</strong><span>A step-by-step drawing, from key off to plugged in.</span></a></li>
+      <li><a href="/projects/#lab"><strong>EV Engineering Lab</strong><span>EV engineering, on its own site.</span></a></li>
+    </ul>
   </section>
 
   <div class="wrap">
@@ -214,7 +248,7 @@ function homePage() {
       <h2 id="consulting-h">Consulting</h2>
       <div>
         <p class="lede">EV conversion planning, off-grid and solar electrical systems, circuit design, and iOS or embedded development, as a specialist or a full build partner.</p>
-        <p>Wilmoth Engineering, LLC works remotely, by project or on retainer. There is more on EV engineering at <a href="https://evengineeringlab.com" rel="noopener">evengineeringlab.com</a>.</p>
+        <p>Wilmoth Engineering, LLC works remotely, by project or on retainer.</p>
       </div>
     </section>
 
@@ -237,6 +271,89 @@ function homePage() {
       </div>
     </section>
   </div>
+</main>`);
+}
+
+// Jacob owns and maintains Rosie and Wall-E. He did not do the original
+// electric conversions, so no copy here may say or imply that he did.
+function projectsPage() {
+  return page(head({
+    title: 'EVs & Projects | Wilmoth Engineering', canonical: '/projects/', image: { name: 'rosie', alt: ROSIE_ALT },
+    description: 'Rosie, an electric 1978 VW Beetle, Wall-E, an electric 1996 Subaru Outback, and a J1772 charge controller built from the ground up.',
+    scripts: '<script src="/js/diagram.js" defer></script>\n',
+  }), 'projects', `<main id="main">
+  <header class="wrap page-head">
+    <h1>EVs &amp; Projects</h1>
+    <p class="lede">Two electric cars I own, maintain and drive daily, and a charge controller I&rsquo;m building from the ground up. I didn&rsquo;t do the original conversions. Keeping the cars on the road and improving them is my part.</p>
+    <nav aria-label="On this page"><ul class="on-page"><li><a href="#rosie">Rosie</a></li><li><a href="#wall-e">Wall-E</a></li><li><a href="#j1772">J1772 controller</a></li><li><a href="#lab">EV Engineering Lab</a></li></ul></nav>
+  </header>
+
+  <article class="wrap project" id="rosie" aria-labelledby="rosie-h">
+    <div class="project-top">
+      <div class="project-copy">
+        <h2 id="rosie-h">Rosie</h2>
+        <dl class="spec">
+          <div><dt>Car</dt><dd>1978 VW Beetle</dd></div>
+          <div><dt>Drive</dt><dd>Electric</dd></div>
+          <div><dt>Use</dt><dd>Daily driver</dd></div>
+        </dl>
+        <p>Rosie is my red Beetle and one of my two daily drivers. Someone else did the electric conversion. I own and maintain the car.</p>
+        <p>Rosie is also the test bed for my <a href="#j1772">J1772 charge controller</a>.</p>
+      </div>
+      <figure class="project-photo">${rosiePhoto('(max-width: 860px) 92vw, 760px', true)}</figure>
+    </div>
+
+    <section class="system" id="power-up" aria-labelledby="sys-h">
+      <h3 id="sys-h">How Rosie powers up</h3>
+      <p class="lede">Pick a step to see which parts are live.</p>
+      <div class="system-grid" id="system" data-step="off">
+        <div class="system-draw">
+        ${diagram()}
+        <ul class="key">
+          <li><i class="k-hv"></i>High voltage</li>
+          <li><i class="k-lv"></i>12 V and station power</li>
+          <li><i class="k-off"></i>Not live</li>
+        </ul>
+        </div>
+        <ol class="steps">
+          ${STEPS.map(([id, name, body]) => `<li><h4><button type="button" data-step="${id}" aria-controls="step-${id}">${name}</button></h4><p id="step-${id}">${body}</p></li>`).join('\n          ')}
+        </ol>
+      </div>
+      <p class="muted small">This is simplified. It shows what connects to what, not where parts sit in the car, and it leaves out control wiring, ratings and part numbers. There is a <a href="/#bench">3D bench of a typical system</a> on the home page.</p>
+    </section>
+  </article>
+
+  <article class="wrap project project--text" id="wall-e" aria-labelledby="walle-h">
+    <h2 id="walle-h">Wall-E</h2>
+    <div class="project-copy">
+      <dl class="spec">
+        <div><dt>Car</dt><dd>1996 Subaru Outback</dd></div>
+        <div><dt>Drive</dt><dd>Electric</dd></div>
+        <div><dt>Use</dt><dd>Daily driver</dd></div>
+      </dl>
+      <p>Wall-E is my other daily driver, and the test bed for a new custom dashboard and telematics. As with Rosie, someone else did the conversion, and I own and maintain the car.</p>
+    </div>
+  </article>
+
+  <article class="wrap project project--text" id="j1772" aria-labelledby="j-h">
+    <h2 id="j-h">J1772 controller</h2>
+    <div class="project-copy">
+      <dl class="spec">
+        <div><dt>What</dt><dd>EV charge controller</dd></div>
+        <div><dt>Status</dt><dd>Prototype proven</dd></div>
+        <div><dt>Tested on</dt><dd>Rosie</dd></div>
+      </dl>
+      <p>An EV charging controller built to the J1772 standard: pilot signaling, relay control and safety interlocks on custom hardware. It takes embedded C, power electronics and CAD.</p>
+    </div>
+  </article>
+
+  <article class="wrap project project--text" id="lab" aria-labelledby="lab-h">
+    <h2 id="lab-h">EV Engineering Lab</h2>
+    <div class="project-copy">
+      <p>EV engineering, on its own site: <a href="https://evengineeringlab.com" rel="noopener">evengineeringlab.com</a>.</p>
+      <p>For help with a project of your own, see <a href="/#consulting">consulting</a>.</p>
+    </div>
+  </article>
 </main>`);
 }
 
@@ -375,12 +492,12 @@ function notFound() {
   return page(head({ title: 'Page not found | Wilmoth Engineering', noindex: true }), '', `<main id="main" class="lost wrap">
   <h1>There&rsquo;s no page at this address</h1>
   <p class="lede">It may have moved, or the link may have a typo.</p>
-  <p class="btn-row"><a class="btn btn-primary" href="/apps/">Apps</a><a class="btn" href="/#support">Support</a><a class="btn" href="/legal/">Privacy and terms</a></p>
+  <p class="btn-row"><a class="btn btn-primary" href="/apps/">Apps</a><a class="btn" href="/projects/">EVs &amp; Projects</a><a class="btn" href="/#support">Support</a><a class="btn" href="/legal/">Privacy and terms</a></p>
 </main>`);
 }
 
 function sitemap() {
-  const urls = ['/', '/apps/', '/legal/'];
+  const urls = ['/', '/apps/', '/projects/', '/legal/'];
   for (const app of published) {
     urls.push(appUrl(app));
     for (const d of docsOf(app)) urls.push(docUrl(app, d));
@@ -425,6 +542,7 @@ out('apps/index.html', appsIndex());
 out('sitemap.xml', sitemap());
 
 out('index.html', homePage());
+out('projects/index.html', projectsPage());
 out('legal/index.html', legalIndex());
 out('404.html', notFound());
 

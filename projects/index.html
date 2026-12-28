@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-site="we">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVs &amp; Projects | Wilmoth Engineering</title>
+<meta name="description" content="Rosie, an electric 1978 VW Beetle, Wall-E, an electric 1996 Subaru Outback, and a J1772 charge controller built from the ground up.">
+<link rel="canonical" href="https://wilmoth.engineering/projects/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0d0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wilmoth Engineering">
+<meta property="og:title" content="EVs &amp; Projects | Wilmoth Engineering">
+<meta property="og:description" content="Rosie, an electric 1978 VW Beetle, Wall-E, an electric 1996 Subaru Outback, and a J1772 charge controller built from the ground up.">
+<meta property="og:url" content="https://wilmoth.engineering/projects/">
+<meta property="og:image" content="https://wilmoth.engineering/assets/og/rosie.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rosie, a red 1978 VW Beetle convertible, parked in the rain at dusk with one headlight glaring, a skull lit orange behind the windshield and fog on the hills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EVs &amp; Projects | Wilmoth Engineering">
+<meta name="twitter:description" content="Rosie, an electric 1978 VW Beetle, Wall-E, an electric 1996 Subaru Outback, and a J1772 charge controller built from the ground up.">
+<meta name="twitter:image" content="https://wilmoth.engineering/assets/og/rosie.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&amp;family=B612+Mono&amp;display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/chrome.css">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/diagram.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="/"><svg viewBox="8 15 48 34" width="34" height="24" aria-hidden="true"><path d="M14 25V45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM11.7 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0Z"/></svg><span>Wilmoth Engineering</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="/projects/" aria-current="page">EVs &amp; Projects</a></li>
+        <li><a href="/#consulting">Consulting</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="wrap page-head">
+    <h1>EVs &amp; Projects</h1>
+    <p class="lede">Two electric cars I own, maintain and drive daily, and a charge controller I&rsquo;m building from the ground up. I didn&rsquo;t do the original conversions. Keeping the cars on the road and improving them is my part.</p>
+    <nav aria-label="On this page"><ul class="on-page"><li><a href="#rosie">Rosie</a></li><li><a href="#wall-e">Wall-E</a></li><li><a href="#j1772">J1772 controller</a></li><li><a href="#lab">EV Engineering Lab</a></li></ul></nav>
+  </header>
+
+  <article class="wrap project" id="rosie" aria-labelledby="rosie-h">
+    <div class="project-top">
+      <div class="project-copy">
+        <h2 id="rosie-h">Rosie</h2>
+        <dl class="spec">
+          <div><dt>Car</dt><dd>1978 VW Beetle</dd></div>
+          <div><dt>Drive</dt><dd>Electric</dd></div>
+          <div><dt>Use</dt><dd>Daily driver</dd></div>
+        </dl>
+        <p>Rosie is my red Beetle and one of my two daily drivers. Someone else did the electric conversion. I own and maintain the car.</p>
+        <p>Rosie is also the test bed for my <a href="#j1772">J1772 charge controller</a>.</p>
+      </div>
+      <figure class="project-photo"><img src="/assets/projects/dsc06881-960.webp" srcset="/assets/projects/dsc06881-960.webp 640w, /assets/projects/dsc06881-1600.webp 1067w, /assets/projects/dsc06881-2400.webp 1600w, /assets/projects/dsc06881-3200.webp 2133w" sizes="(max-width: 860px) 92vw, 760px" width="2133" height="3200" alt="Rosie, a red 1978 VW Beetle convertible, parked in the rain at dusk with one headlight glaring, a skull lit orange behind the windshield and fog on the hills" fetchpriority="high" decoding="async"></figure>
+    </div>
+
+    <section class="system" id="power-up" aria-labelledby="sys-h">
+      <h3 id="sys-h">How Rosie powers up</h3>
+      <p class="lede">Pick a step to see which parts are live.</p>
+      <div class="system-grid" id="system" data-step="off">
+        <div class="system-draw">
+        <svg class="sys" viewBox="0 0 400 420" role="img" aria-labelledby="sys-t">
+        <title id="sys-t">Rosie&rsquo;s high-voltage system: the battery pack feeds a service disconnect, HV fuse and two contactors with a precharge path, then the charger, motor controller and DC-DC converter. The steps beside the drawing describe each state.</title>
+        <path class="w hv" d="M120 60V82" data-always/>
+        <g class="sw right"><path class="w hv blade" d="M120 106V82" style="transform-origin:120px 106px" data-on="off wake bms pre main drive charge"/><circle cx="120" cy="82" r="3"/><circle cx="120" cy="106" r="3"/></g>
+        <path class="w hv" d="M120 106V172" data-on="off wake bms pre main drive charge"/>
+        <path class="w hv" d="M120 156H172V164" data-on="off wake bms pre main drive charge"/>
+        <path class="w hv" d="M172 184V216H120" data-on="pre main drive charge"/>
+        <path class="w hv" d="M120 200V238H44V272" data-on="pre main drive charge"/>
+        <path class="w hv" d="M120 238H322V272" data-on="pre main drive charge"/>
+        <path class="w hv" d="M176 238V272" data-on="pre main drive charge"/>
+        <path class="w hv" d="M270 60V172" data-always/>
+        <path class="w hv" d="M270 200V252H76V272" data-on="pre main drive charge"/>
+        <path class="w hv" d="M270 252H354V272" data-on="pre main drive charge"/>
+        <path class="w hv" d="M224 252V272" data-on="pre main drive charge"/>
+        <g class="sw right"><path class="w hv blade" d="M120 200V172" style="transform-origin:120px 200px" data-on="main drive charge"/><circle cx="120" cy="172" r="3"/><circle cx="120" cy="200" r="3"/></g>
+        <g class="sw "><path class="w hv blade" d="M270 200V172" style="transform-origin:270px 200px" data-on="pre main drive charge"/><circle cx="270" cy="172" r="3"/><circle cx="270" cy="200" r="3"/></g>
+        <g class="sw small"><path class="w hv blade" d="M172 184V164" style="transform-origin:172px 184px" data-on="pre"/><circle cx="172" cy="164" r="3"/><circle cx="172" cy="184" r="3"/></g>
+        <path class="w hv" d="M200 334V364" data-on="drive"/>
+        <path class="w lv" d="M60 372V334" data-on="charge"/>
+        <path class="w lv" d="M338 334V372" data-on="main drive charge"/>
+        <path class="w lv" d="M382 388H393V38H384" data-on="wake bms pre main drive charge"/>
+        <path class="w lv" d="M306 38H294" data-on="bms pre main drive charge"/>
+        <circle class="dot" cx="120" cy="156" r="3.2" data-on="off wake bms pre main drive charge"/><circle class="dot" cx="120" cy="216" r="3.2" data-on="pre main drive charge"/><circle class="dot" cx="120" cy="238" r="3.2" data-on="pre main drive charge"/><circle class="dot" cx="176" cy="238" r="3.2" data-on="pre main drive charge"/><circle class="dot" cx="224" cy="252" r="3.2" data-on="pre main drive charge"/><circle class="dot" cx="270" cy="252" r="3.2" data-on="pre main drive charge"/>
+        <rect class="part" x="96" y="16" width="198" height="44" rx="2" data-focus="off bms service"/><text x="195" y="43" text-anchor="middle">Battery pack</text>
+        <text x="110" y="72" text-anchor="middle">+</text><text x="282" y="73" text-anchor="middle">&minus;</text>
+        <rect class="part" x="306" y="18" width="78" height="40" rx="2" data-focus="wake bms"/><text x="345" y="43" text-anchor="middle">BMS</text>
+        <text x="108" y="90" text-anchor="end">Service</text><text x="108" y="104" text-anchor="end">disconnect</text>
+        <rect class="part" x="113" y="118" width="14" height="28" rx="2" data-focus="off service"/><path class="w hv" d="M120 118V146" data-on="off wake bms pre main drive charge"/><text x="106" y="136" text-anchor="end">HV fuse</text>
+        <text x="108" y="190" text-anchor="end">Contactor +</text>
+        <text x="282" y="190" text-anchor="start">Contactor &minus;</text>
+        <rect class="part" x="166" y="190" width="12" height="20" rx="2" data-focus="pre"/><text x="185" y="192" text-anchor="start">Precharge</text>
+        <rect class="part" x="14" y="272" width="92" height="62" rx="2" data-focus="charge"/><text x="60" y="307" text-anchor="middle">Charger</text>
+        <rect class="part" x="128" y="272" width="144" height="62" rx="2" data-focus="pre main drive"/><path class="cap" d="M196 279V297M204 279V297"/><text class="sub" x="200" y="311" text-anchor="middle">DC link</text><text x="200" y="327" text-anchor="middle">Motor controller</text>
+        <path class="w hv" d="M176 272V288H196M224 272V288H204" data-on="pre main drive charge"/>
+        <rect class="part" x="294" y="272" width="88" height="62" rx="2" data-focus="main"/><text x="338" y="307" text-anchor="middle">DC-DC</text>
+        <rect class="part" x="14" y="372" width="92" height="34" rx="2" data-focus="charge"/><text x="60" y="393" text-anchor="middle">J1772 inlet</text>
+        <rect class="part" x="152" y="364" width="96" height="42" rx="21" data-focus="drive"/><text x="200" y="389" text-anchor="middle">Motor</text>
+        <rect class="part" x="294" y="372" width="88" height="34" rx="2" data-focus="wake main"/><text x="338" y="393" text-anchor="middle">12 V battery</text>
+      </svg>
+        <ul class="key">
+          <li><i class="k-hv"></i>High voltage</li>
+          <li><i class="k-lv"></i>12 V and station power</li>
+          <li><i class="k-off"></i>Not live</li>
+        </ul>
+        </div>
+        <ol class="steps">
+          <li><h4><button type="button" data-step="off" aria-controls="step-off">Key off</button></h4><p id="step-off">Both contactors are open, so everything below them is dead. The pack side is always live, which is why it has its own fuse and a service disconnect.</p></li>
+          <li><h4><button type="button" data-step="wake" aria-controls="step-wake">12 V on</button></h4><p id="step-wake">The 12 V battery wakes the BMS and the controllers. No high voltage has moved yet.</p></li>
+          <li><h4><button type="button" data-step="bms" aria-controls="step-bms">BMS check</button></h4><p id="step-bms">The battery management system reads the pack: voltage, temperatures and state of charge. The contactors stay open until it&rsquo;s satisfied.</p></li>
+          <li><h4><button type="button" data-step="pre" aria-controls="step-pre">Precharge</button></h4><p id="step-pre">The negative contactor closes first. Then the precharge resistor lets the DC link, the capacitors inside the motor controller, fill slowly. Closing straight into empty capacitors can weld the contacts.</p></li>
+          <li><h4><button type="button" data-step="main" aria-controls="step-main">Contactors closed</button></h4><p id="step-main">With the DC link near pack voltage, the positive contactor closes and precharge drops out. The DC-DC converter starts keeping the 12 V battery charged.</p></li>
+          <li><h4><button type="button" data-step="drive" aria-controls="step-drive">Drive</button></h4><p id="step-drive">The motor controller draws from the pack and drives the motor.</p></li>
+          <li><h4><button type="button" data-step="charge" aria-controls="step-charge">Plug in</button></h4><p id="step-charge">At a J1772 station the pilot signal tells the car how much current it may draw. The charger fills the pack through the same contactors. This is the part I&rsquo;m building a controller for.</p></li>
+          <li><h4><button type="button" data-step="service" aria-controls="step-service">Service</button></h4><p id="step-service">Pulling the service disconnect opens the high-voltage path ahead of the fuse, whatever the contactors are doing. It comes out before anyone works on the high-voltage side.</p></li>
+        </ol>
+      </div>
+      <p class="muted small">This is simplified. It shows what connects to what, not where parts sit in the car, and it leaves out control wiring, ratings and part numbers. There is a <a href="/#bench">3D bench of a typical system</a> on the home page.</p>
+    </section>
+  </article>
+
+  <article class="wrap project project--text" id="wall-e" aria-labelledby="walle-h">
+    <h2 id="walle-h">Wall-E</h2>
+    <div class="project-copy">
+      <dl class="spec">
+        <div><dt>Car</dt><dd>1996 Subaru Outback</dd></div>
+        <div><dt>Drive</dt><dd>Electric</dd></div>
+        <div><dt>Use</dt><dd>Daily driver</dd></div>
+      </dl>
+      <p>Wall-E is my other daily driver, and the test bed for a new custom dashboard and telematics. As with Rosie, someone else did the conversion, and I own and maintain the car.</p>
+    </div>
+  </article>
+
+  <article class="wrap project project--text" id="j1772" aria-labelledby="j-h">
+    <h2 id="j-h">J1772 controller</h2>
+    <div class="project-copy">
+      <dl class="spec">
+        <div><dt>What</dt><dd>EV charge controller</dd></div>
+        <div><dt>Status</dt><dd>Prototype proven</dd></div>
+        <div><dt>Tested on</dt><dd>Rosie</dd></div>
+      </dl>
+      <p>An EV charging controller built to the J1772 standard: pilot signaling, relay control and safety interlocks on custom hardware. It takes embedded C, power electronics and CAD.</p>
+    </div>
+  </article>
+
+  <article class="wrap project project--text" id="lab" aria-labelledby="lab-h">
+    <h2 id="lab-h">EV Engineering Lab</h2>
+    <div class="project-copy">
+      <p>EV engineering, on its own site: <a href="https://evengineeringlab.com" rel="noopener">evengineeringlab.com</a>.</p>
+      <p>For help with a project of your own, see <a href="/#consulting">consulting</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <p class="foot-firm"><svg viewBox="8 15 48 34" width="34" height="24" aria-hidden="true"><path d="M14 25V45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM11.7 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0Z"/></svg><span>Wilmoth Engineering, LLC<br>Made by Jacob Wilmoth</span></p>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/apps/cannery/">CANnery</a></li>
+          <li><a href="/apps/doodle-a-day/">Doodle A Day</a></li>
+          <li><a href="/apps/snap-and-wind/">Snap &amp; Wind</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>EVs &amp; Projects</h2>
+        <ul>
+          <li><a href="/projects/#rosie">Rosie</a></li>
+          <li><a href="/projects/#wall-e">Wall-E</a></li>
+          <li><a href="/projects/#j1772">J1772 controller</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="/#support">Support</a></li>
+          <li><a href="/legal/">Privacy and terms</a></li>
+          <li><a href="mailto:hello@wilmoth.engineering">hello@wilmoth.engineering</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-legal"><span>&copy; 2026 Wilmoth Engineering, LLC. All rights reserved.</span><a href="https://jacobwilmoth.com/">Photography by Jacob Wilmoth at jacobwilmoth.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

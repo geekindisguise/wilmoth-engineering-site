@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wilmoth Engineering: apps and electrical engineering</title>
-<meta name="description" content="A small studio by Jacob Wilmoth. Native apps for Mac, iPad and iPhone, including the CANnery CAN bus analyzer, and remote electrical and embedded consulting.">
+<title>Wilmoth Engineering: apps, EVs and engineering projects</title>
+<meta name="description" content="A one-person studio by Jacob Wilmoth: native apps for Mac, iPad and iPhone, two electric cars, a J1772 charge controller, and electrical and embedded consulting.">
 <link rel="canonical" href="https://wilmoth.engineering/">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0d0c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wilmoth Engineering">
-<meta property="og:title" content="Wilmoth Engineering: apps and electrical engineering">
-<meta property="og:description" content="A small studio by Jacob Wilmoth. Native apps for Mac, iPad and iPhone, including the CANnery CAN bus analyzer, and remote electrical and embedded consulting.">
+<meta property="og:title" content="Wilmoth Engineering: apps, EVs and engineering projects">
+<meta property="og:description" content="A one-person studio by Jacob Wilmoth: native apps for Mac, iPad and iPhone, two electric cars, a J1772 charge controller, and electrical and embedded consulting.">
 <meta property="og:url" content="https://wilmoth.engineering/">
-<meta property="og:image" content="https://wilmoth.engineering/assets/og/cannery.jpg">
+<meta property="og:image" content="https://wilmoth.engineering/assets/og/bench.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The CANnery window on a Mac: a signal list on the left, a line chart of engine speed, vehicle speed and coolant temperature in the middle, and a trace of CAN frames with their hex data below it.">
+<meta property="og:image:alt" content="A 3D drawing of an electric car drive system on a dark bench, with a laptop and two phones running the apps">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wilmoth Engineering: apps and electrical engineering">
-<meta name="twitter:description" content="A small studio by Jacob Wilmoth. Native apps for Mac, iPad and iPhone, including the CANnery CAN bus analyzer, and remote electrical and embedded consulting.">
-<meta name="twitter:image" content="https://wilmoth.engineering/assets/og/cannery.jpg">
+<meta name="twitter:title" content="Wilmoth Engineering: apps, EVs and engineering projects">
+<meta name="twitter:description" content="A one-person studio by Jacob Wilmoth: native apps for Mac, iPad and iPhone, two electric cars, a J1772 charge controller, and electrical and embedded consulting.">
+<meta name="twitter:image" content="https://wilmoth.engineering/assets/og/bench.jpg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -31,66 +31,96 @@
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/chrome.css">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="modulepreload" href="/js/vendor/three.js">
+<script type="module" src="/js/bench.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="mark" href="/" aria-label="Wilmoth Engineering, home"><svg viewBox="8 15 48 34" width="34" height="24" aria-hidden="true"><path d="M14 25V45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM11.7 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0Z"/></svg></a>
+    <a class="brand" href="/"><svg viewBox="8 15 48 34" width="34" height="24" aria-hidden="true"><path d="M14 25V45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM11.7 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0Z"/></svg><span>Wilmoth Engineering</span></a>
     <nav class="site-nav" aria-label="Primary">
       <ul>
         <li><a href="/apps/">Apps</a></li>
+        <li><a href="/projects/">EVs &amp; Projects</a></li>
         <li><a href="/#consulting">Consulting</a></li>
-        <li><a href="/#support">Support</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
-    </nav>
-    <nav class="sites" aria-label="Sites">
-      <a href="https://jacobwilmoth.com/">Jacob Wilmoth</a><span aria-hidden="true">/</span><a href="/" aria-current="true">Wilmoth Engineering</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="front wrap" aria-labelledby="front-h">
-    <div>
-      <h1 id="front-h">Apps and electrical engineering from one small studio</h1>
-      <p class="lede">Native apps for Mac, iPad and iPhone, and electrical and embedded work for clients. Made by <a href="https://jacobwilmoth.com/">Jacob Wilmoth</a>.</p>
-      <p class="btn-row"><a class="btn btn-primary" href="/apps/cannery/">See CANnery</a><a class="btn" href="#consulting">Consulting</a></p>
+  <section class="bench" id="bench" aria-labelledby="front-h">
+    <div class="bench-view" id="bench-view">
+      <img class="bench-still" src="/assets/bench/bench-1600.webp" width="1600" height="640" alt="" fetchpriority="high">
     </div>
-    <ul class="front-apps" aria-label="Apps">
-      <li><a href="/apps/cannery/"><img class="app-icon" src="/assets/cannery-icon-256.png" alt="" width="64" height="64" decoding="async"><span><strong>CANnery</strong><span>CAN bus analyzer</span><span>Mac &amp; iPad</span></span></a></li>
-      <li><a href="/apps/doodle-a-day/"><img class="app-icon" src="/assets/doodle-a-day-icon-256.png" alt="" width="64" height="64" decoding="async"><span><strong>Doodle A Day</strong><span>Daily doodle journal</span><span>iPhone &amp; iPad</span></span></a></li>
-      <li><a href="/apps/snap-and-wind/"><img class="app-icon" src="/assets/snap-and-wind-icon-256.png" alt="" width="64" height="64" decoding="async"><span><strong>Snap &amp; Wind</strong><span>Film-roll camera</span><span>iPhone</span></span></a></li>
+    <div class="bench-over wrap">
+      <div class="bench-copy">
+        <h1 id="front-h">Apps, EVs and engineering projects</h1>
+        <p class="lede">A one-person studio. Native apps for Mac, iPad and iPhone, two electric cars kept on the road, and hardware built from the ground up.</p>
+        <p class="btn-row"><a class="btn btn-primary" href="/apps/">Apps</a><a class="btn" href="/projects/">EVs &amp; Projects</a></p>
+      </div>
+      <aside class="bench-part" id="bench-part" aria-live="polite" hidden>
+        <h2></h2>
+        <p></p>
+        <a href="/projects/" hidden></a>
+        <button type="button" aria-label="Close and go back">Back</button>
+      </aside>
+    </div>
+    <div class="bench-bar">
+      <div class="wrap">
+        <div class="bench-states" role="group" aria-label="System state">
+          <button type="button" data-state="off" aria-pressed="false">Off</button>
+          <button type="button" data-state="pre" aria-pressed="false">Precharge</button>
+          <button type="button" data-state="drive" aria-pressed="true">Drive</button>
+          <button type="button" data-state="charge" aria-pressed="false">Charge</button>
+          <button type="button" data-state="signals" aria-pressed="false">Signals</button>
+          <button type="button" data-state="service" aria-pressed="false">Service</button>
+        </div>
+        <p class="bench-note" id="bench-note" aria-live="polite"></p>
+        <div class="bench-tools">
+          <button type="button" data-lids aria-pressed="false">Open the cases</button>
+          <button type="button" data-reset>Reset view</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap home-apps" id="apps" aria-labelledby="apps-h">
+    <h2 class="sr-only" id="apps-h">Apps</h2>
+    <ul class="shelf">
+      <li><a href="/apps/cannery/">
+        <span class="shelf-head"><img class="app-icon" src="/assets/cannery-icon-256.png" alt="" width="60" height="60" decoding="async"><span><strong>CANnery</strong><span>CAN bus analyzer</span><span>Mac &amp; iPad</span></span></span>
+        <img class="shelf-shot" src="/assets/screens/cannery/live-1000.webp" width="2000" height="1250" alt="The CANnery window on a Mac: a signal list on the left, a line chart of engine speed, vehicle speed and coolant temperature in the middle, and a trace of CAN frames with their hex data below it." loading="lazy" decoding="async">
+      </a></li>
+      <li><a href="/apps/doodle-a-day/">
+        <span class="shelf-head"><img class="app-icon" src="/assets/doodle-a-day-icon-256.png" alt="" width="60" height="60" decoding="async"><span><strong>Doodle A Day</strong><span>Daily doodle journal</span><span>iPhone &amp; iPad</span></span></span>
+        <img class="shelf-shot" src="/assets/screens/doodle-a-day/ipad-month-800.webp" width="1600" height="1200" alt="A month in Doodle A Day on iPad: a calendar where each day holds a small drawing on a colored square, among them a mushroom, a pumpkin, an umbrella and a cat." loading="lazy" decoding="async">
+      </a></li>
+      <li><a href="/apps/snap-and-wind/">
+        <span class="shelf-head"><img class="app-icon" src="/assets/snap-and-wind-icon-256.png" alt="" width="60" height="60" decoding="async"><span><strong>Snap &amp; Wind</strong><span>Film-roll camera</span><span>iPhone</span></span></span>
+        <img class="shelf-shot" src="/assets/screens/snap-and-wind/camera-800.webp" width="1600" height="999" alt="The back of the Snap &amp; Wind camera: a yellow body with a small viewfinder, exposure dial, frame counter at 12, wind wheel and red shutter button." loading="lazy" decoding="async">
+      </a></li>
     </ul>
-    <figure class="shot">
-      <img src="/assets/screens/cannery/live-1000.webp" srcset="/assets/screens/cannery/live-1000.webp 1000w, /assets/screens/cannery/live-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 840px" width="2000" height="1250" alt="The CANnery window on a Mac: a signal list on the left, a line chart of engine speed, vehicle speed and coolant temperature in the middle, and a trace of CAN frames with their hex data below it." fetchpriority="high" decoding="async">
-      <figcaption>CANnery on a Mac, running its built-in Demo Bus.</figcaption>
-    </figure>
+    <p class="more"><a href="/apps/">What each app does, with App Store links</a></p>
   </section>
 
-  <section class="section wrap pair" aria-labelledby="doodle-h">
-    <div class="pair-copy">
-      <h2 id="doodle-h">Doodle A Day</h2>
-      <p>One tiny drawing a day. A year later, a hand-drawn journal you'll love flipping back through.</p>
-      <p class="more"><a href="/apps/doodle-a-day/">More about Doodle A Day</a></p>
-    </div>
-    <figure class="shot">
-      <img src="/assets/screens/doodle-a-day/ipad-month-800.webp" srcset="/assets/screens/doodle-a-day/ipad-month-800.webp 800w, /assets/screens/doodle-a-day/ipad-month-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 720px" width="1600" height="1200" alt="A month in Doodle A Day on iPad: a calendar where each day holds a small drawing on a colored square, among them a mushroom, a pumpkin, an umbrella and a cat." loading="lazy" decoding="async">
-      <figcaption>October on iPad. Each color is that day's mood.</figcaption>
-    </figure>
-  </section>
-
-  <section class="section wrap pair pair--flip" aria-labelledby="snap-h">
-    <div class="pair-copy">
-      <h2 id="snap-h">Snap &amp; Wind</h2>
-      <p>Shoot a roll, wait, then see. Snap &amp; Wind turns an iPhone into a film camera. Load a roll, take the shots, and wait for them to develop.</p>
-      <p class="more"><a href="/apps/snap-and-wind/">More about Snap &amp; Wind</a></p>
-    </div>
-    <figure class="shot">
-      <img src="/assets/screens/snap-and-wind/camera-800.webp" srcset="/assets/screens/snap-and-wind/camera-800.webp 800w, /assets/screens/snap-and-wind/camera-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 720px" width="1600" height="999" alt="The back of the Snap &amp; Wind camera: a yellow body with a small viewfinder, exposure dial, frame counter at 12, wind wheel and red shutter button." loading="lazy" decoding="async">
-      <figcaption>A loaded camera with twelve frames to go.</figcaption>
-    </figure>
+  <section class="wrap home-evs" id="evs" aria-labelledby="evs-h">
+    <header>
+      <h2 id="evs-h">EVs &amp; Projects</h2>
+      <p class="lede">Two electric cars I own, maintain and drive daily, and the hardware I&rsquo;m building around them.</p>
+    </header>
+    <a class="ev-photo" href="/projects/#rosie">
+      <img src="/assets/projects/dsc06881-960.webp" srcset="/assets/projects/dsc06881-960.webp 640w, /assets/projects/dsc06881-1600.webp 1067w, /assets/projects/dsc06881-2400.webp 1600w, /assets/projects/dsc06881-3200.webp 2133w" sizes="(max-width: 860px) 92vw, 800px" width="2133" height="3200" alt="Rosie, a red 1978 VW Beetle convertible, parked in the rain at dusk with one headlight glaring, a skull lit orange behind the windshield and fog on the hills" loading="lazy" decoding="async">
+      <span><strong>Rosie</strong>1978 VW Beetle, electric</span>
+    </a>
+    <ul class="ev-list">
+      <li><a href="/projects/#wall-e"><strong>Wall-E</strong><span>1996 Subaru Outback, electric. The test bed for a custom dashboard and telematics.</span></a></li>
+      <li><a href="/projects/#j1772"><strong>J1772 controller</strong><span>A charge controller of my own design, prototype proven, tested on Rosie.</span></a></li>
+      <li><a href="/projects/#power-up"><strong>How Rosie powers up</strong><span>A step-by-step drawing, from key off to plugged in.</span></a></li>
+      <li><a href="/projects/#lab"><strong>EV Engineering Lab</strong><span>EV engineering, on its own site.</span></a></li>
+    </ul>
   </section>
 
   <div class="wrap">
@@ -98,7 +128,7 @@
       <h2 id="consulting-h">Consulting</h2>
       <div>
         <p class="lede">EV conversion planning, off-grid and solar electrical systems, circuit design, and iOS or embedded development, as a specialist or a full build partner.</p>
-        <p>Wilmoth Engineering, LLC works remotely, by project or on retainer. There is more on EV engineering at <a href="https://evengineeringlab.com" rel="noopener">evengineeringlab.com</a>.</p>
+        <p>Wilmoth Engineering, LLC works remotely, by project or on retainer.</p>
       </div>
     </section>
 
@@ -128,31 +158,33 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
+      <p class="foot-firm"><svg viewBox="8 15 48 34" width="34" height="24" aria-hidden="true"><path d="M14 25V45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM11.7 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0Z"/></svg><span>Wilmoth Engineering, LLC<br>Made by Jacob Wilmoth</span></p>
       <div>
-        <h2>Wilmoth Engineering</h2>
+        <h2>Apps</h2>
         <ul>
-          <li><a href="/apps/">Apps</a></li>
-          <li><a href="/#consulting">Consulting</a></li>
+          <li><a href="/apps/cannery/">CANnery</a></li>
+          <li><a href="/apps/doodle-a-day/">Doodle A Day</a></li>
+          <li><a href="/apps/snap-and-wind/">Snap &amp; Wind</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>EVs &amp; Projects</h2>
+        <ul>
+          <li><a href="/projects/#rosie">Rosie</a></li>
+          <li><a href="/projects/#wall-e">Wall-E</a></li>
+          <li><a href="/projects/#j1772">J1772 controller</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
           <li><a href="/#support">Support</a></li>
           <li><a href="/legal/">Privacy and terms</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Jacob Wilmoth</h2>
-        <ul>
-          <li><a href="https://jacobwilmoth.com/builds/">Builds</a></li>
-          <li><a href="https://jacobwilmoth.com/photographs/">Photographs</a></li>
-          <li><a href="https://jacobwilmoth.com/about/">About</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
           <li><a href="mailto:hello@wilmoth.engineering">hello@wilmoth.engineering</a></li>
         </ul>
       </div>
     </div>
-    <p class="foot-legal">&copy; 2026 Wilmoth Engineering, LLC. All rights reserved. Made by Jacob Wilmoth.</p>
+    <p class="foot-legal"><span>&copy; 2026 Wilmoth Engineering, LLC. All rights reserved.</span><a href="https://jacobwilmoth.com/">Photography by Jacob Wilmoth at jacobwilmoth.com</a></p>
   </div>
 </footer>
 </body>

@@ -1,7 +1,7 @@
 #!/bin/sh
-# Copies the shared Night Bench CSS from this repo (the canonical copy) into a
-# jacobwilmoth.com checkout, so both sites stay identical. The sites deploy
-# separately and never load CSS from each other.
+# Copies css/tokens.css (palette, type, spacing) from this repo, the canonical
+# copy, into a jacobwilmoth.com checkout. It is the only file the two sites
+# share: each has its own layout, header, footer and scripts.
 #
 #   tools/sync-tokens.sh ../jacobwilmoth.com            # copy
 #   tools/sync-tokens.sh ../jacobwilmoth.com --check    # exit 1 if they differ
@@ -10,7 +10,7 @@ here=$(cd "$(dirname "$0")/.." && pwd)
 dest=${1:?"usage: tools/sync-tokens.sh <jacobwilmoth.com checkout> [--check]"}
 [ -d "$dest/public" ] || { echo "No public/ folder in $dest" >&2; exit 2; }
 status=0
-for f in tokens.css chrome.css; do
+for f in tokens.css; do
   if [ "${2:-}" = "--check" ]; then
     if cmp -s "$here/css/$f" "$dest/public/css/$f"; then echo "same    $f"; else echo "differs $f"; status=1; fi
   else

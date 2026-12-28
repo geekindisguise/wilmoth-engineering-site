@@ -1,4 +1,5 @@
-/* Night Bench tokens. Shared by wilmoth.engineering and jacobwilmoth.com.
+/* The palette, type and spacing wilmoth.engineering and jacobwilmoth.com share.
+   It is the only file they share; each has its own layout, header and footer.
    Canonical copy: css/tokens.css in the wilmoth.engineering repo. Edit it
    there, then run tools/sync-tokens.sh. Do not edit the other copy. */
 :root {
@@ -23,7 +24,7 @@
   /* type */
   --sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'B612 Mono', ui-monospace, 'SF Mono', Menlo, monospace; /* values, IDs, metadata only */
-  --display-stretch: 100%;
+  --display-stretch: 100%;  /* each site sets its own: wide for the studio, narrow for Jacob */
   --fs-display: clamp(2.5rem, 1.7rem + 3vw, 4.25rem);
   --fs-h1: clamp(2.1rem, 1.6rem + 1.9vw, 3.25rem);
   --fs-h2: clamp(1.5rem, 1.3rem + .8vw, 2rem);
@@ -44,13 +45,9 @@
   --hair: 1px solid var(--line);
   --radius: 3px;
 
-  /* motion: short fades only */
+  /* interface fades; the three.js scenes run their own motion */
   --fade: 160ms ease-out;
 }
-
-/* One family, two voices: wide for the studio, narrow for Jacob. */
-:root[data-site="we"] { --display-stretch: 116%; }
-:root[data-site="jw"] { --display-stretch: 84%; }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --fade: 0ms linear; }
