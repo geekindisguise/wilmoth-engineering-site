@@ -1,407 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-site="we">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jacob Wilmoth, electrical engineer | Wilmoth Engineering</title>
-<meta name="description" content="Jacob Wilmoth converts old cars to electric and writes the software to see inside them: EV conversions, CAN bus tools, iPhone, iPad and Mac apps, and photography.">
+<title>Wilmoth Engineering: apps, EVs and engineering projects</title>
+<meta name="description" content="A one-person studio by Jacob Wilmoth: native apps for Mac, iPad and iPhone, two electric cars, a J1772 charge controller, and electrical and embedded consulting.">
 <link rel="canonical" href="https://wilmoth.engineering/">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f1ede4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
-<!-- build:icons -->
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0d0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wilmoth Engineering">
+<meta property="og:title" content="Wilmoth Engineering: apps, EVs and engineering projects">
+<meta property="og:description" content="A one-person studio by Jacob Wilmoth: native apps for Mac, iPad and iPhone, two electric cars, a J1772 charge controller, and electrical and embedded consulting.">
+<meta property="og:url" content="https://wilmoth.engineering/">
+<meta property="og:image" content="https://wilmoth.engineering/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wilmoth Engineering: apps, EVs and engineering projects, over a dark circuit board">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wilmoth Engineering: apps, EVs and engineering projects">
+<meta name="twitter:description" content="A one-person studio by Jacob Wilmoth: native apps for Mac, iPad and iPhone, two electric cars, a J1772 charge controller, and electrical and embedded consulting.">
+<meta name="twitter:image" content="https://wilmoth.engineering/assets/og/home.jpg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<!-- /build:icons -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&amp;family=B612+Mono&amp;display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/chrome.css">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="modulepreload" href="/js/system/graph.js">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="modulepreload" href="/js/vendor/three.js">
+<script type="module" src="/js/field.js"></script>
 </head>
-<body class="page-home">
-<!-- build:header -->
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <a href="/" class="brand" aria-label="Wilmoth Engineering, home"><svg class="brand-mark" viewBox="8 15 48 34" width="28" height="20" aria-hidden="true"><path d="M14 24V45" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M14 45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path class="brand-mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM12.2 21a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0Z"/></svg><span class="brand-name">Wilmoth Engineering</span></a>
-    <nav class="nav" aria-label="Primary">
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="/"><svg viewBox="8 15 48 34" width="34" height="24" aria-hidden="true"><path d="M14 25V45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM11.7 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0Z"/></svg><span>Wilmoth Engineering</span></a>
+    <nav class="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="/#system">System</a></li>
-        <li><a href="/#work">Work</a></li>
         <li><a href="/apps/">Apps</a></li>
-        <li><a href="/#field">Off the bench</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/#consulting">Consulting</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
 </header>
-<!-- /build:header -->
 
 <main id="main">
+  <div class="stage" id="stage">
+    <div class="field" id="field" aria-hidden="true"></div>
+    <section class="wrap hero" aria-labelledby="front-h">
+      <h1 id="front-h">Apps, EVs and engineering projects</h1>
+      <p class="lede">A one-person studio. Native apps for Mac, iPad and iPhone, two electric cars kept on the road, and hardware built from the ground up.</p>
+      <p class="btn-row"><a class="btn btn-primary" href="/apps/">Apps</a><a class="btn" href="/projects/">Projects</a></p>
+    </section>
 
-  <!-- ============ SYSTEM: the drawing is the hero ============ -->
-  <section class="system" id="system" aria-labelledby="hero-h">
-    <div class="system-art" id="systemArt">
-      <div class="system-viewport" id="systemViewport" aria-hidden="true">
-        <!-- js/system/svg.js draws the schematic here; js/system/scene.js
-             swaps in the three.js version on capable desktops. -->
-      </div>
-      <div class="system-legend" aria-hidden="true">
-        <span class="lg lg-hv">High voltage DC</span>
-        <span class="lg lg-ac">AC</span>
-        <span class="lg lg-can">CAN bus</span>
-        <span class="lg lg-lv">12 V</span>
-        <span class="lg-note">Single-line diagram</span>
-      </div>
-      <div class="system-instruments" aria-hidden="true">
-        <dl class="readout" id="readout">
-          <div><dt>12 V</dt><dd data-r="lv">On</dd></div>
-          <div><dt>Contactors</dt><dd data-r="k">K1 + K2 closed</dd></div>
-          <div><dt>DC link</dt><dd><span class="meter"><span data-r="dclink"></span></span></dd></div>
-          <div><dt>Motor</dt><dd data-r="motor">Driving</dd></div>
-          <div><dt>J1772</dt><dd data-r="evse">Unplugged</dd></div>
-          <div><dt>Bus</dt><dd data-r="fps">&mdash;</dd></div>
-        </dl>
-        <ol class="bus-trace" id="busTrace"></ol>
-      </div>
-    </div>
-
-    <div class="system-steps wrap">
-      <div class="step step-intro is-active" data-state="running">
-        <p class="kicker">Jacob Wilmoth, electrical engineer</p>
-        <h1 id="hero-h">I convert old cars to electric, then write the software to see inside them.</h1>
-        <p class="lede">
-          Two daily-driven conversions, a J1772 charge controller on the bench,
-          apps for iPhone, iPad and Mac, and a camera along for all of it.
-        </p>
-        <p class="step-hint mono">This is a typical conversion, drawn live. Scroll to power it up.</p>
-      </div>
-
-      <div class="step" data-state="wake">
-        <p class="step-no mono">Step 1</p>
-        <h2>12 V wakes the bus</h2>
-        <p>Key on. The 12 V system wakes every controller, and each one starts talking on the CAN bus: two twisted wires with a 120&nbsp;&Omega; resistor at each end.</p>
-      </div>
-
-      <div class="step" data-state="bms">
-        <p class="step-no mono">Step 2</p>
-        <h2>The BMS checks the pack</h2>
-        <p>The battery management system reads every module and puts pack voltage, temperatures and state of charge on the bus as CAN frames.</p>
-      </div>
-
-      <div class="step" data-state="precharge">
-        <p class="step-no mono">Step 3</p>
-        <h2>Precharge</h2>
-        <p>The pack has a contactor on each side. The negative one, K2, closes first. Then a resistor across the positive contactor charges the controller&rsquo;s capacitors slowly. Close straight into an empty capacitor bank and the inrush can weld the contacts.</p>
-      </div>
-
-      <div class="step" data-state="contactors">
-        <p class="step-no mono">Step 4</p>
-        <h2>Contactors closed</h2>
-        <p>With the DC link near pack voltage, the positive contactor, K1, closes too, so both sides of the pack are connected. High voltage (orange, as it is in every EV) reaches the motor controller and the DC-DC converter that keeps the 12 V side charged.</p>
-      </div>
-
-      <div class="step" data-state="drive">
-        <p class="step-no mono">Step 5</p>
-        <h2>Drive</h2>
-        <p>The motor controller turns DC into three-phase AC for the motor, and reports speed and temperatures to the dash and telemetry.</p>
-      </div>
-
-      <div class="step" data-state="charge">
-        <p class="step-no mono">Step 6</p>
-        <h2>Plug in</h2>
-        <p>At a J1772 station, the control-pilot signal tells the charger how much current it may draw, and current flows back into the pack. I&rsquo;m building a J1772 controller from the ground up and testing it on Rosie, my 1978 Beetle.</p>
-      </div>
-
-      <div class="step" data-state="cannery">
-        <p class="step-no mono">Step 7</p>
-        <h2>Read every frame</h2>
-        <p>Every frame on that bus can be opened in <a href="/apps/cannery/">CANnery</a>, the CAN analyzer I wrote for Mac and iPad: load a DBC, decode the signals, chart them.</p>
-        <p><a class="btn btn-line" href="#work">See the builds</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WORK: parts list ============ -->
-  <section class="section work" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <header class="section-head">
-        <p class="kicker">Parts list</p>
-        <h2 id="work-h">On the bench</h2>
-        <p class="section-sub">Builds, hardware and consulting.</p>
-      </header>
-
-      <ol class="bom">
-        <li class="bom-row">
-          <span class="balloon" aria-hidden="true">1</span>
-          <div class="bom-main">
-            <h3>Rosie</h3>
-            <p class="bom-spec mono">1978 VW Beetle · EV conversion · daily driver</p>
-          </div>
-          <p class="bom-desc">A daily-driven EV conversion, and the test bed for my J1772 charge controller.</p>
-          <p class="bom-tags mono">Battery systems · J1772 · Charging</p>
-        </li>
-        <li class="bom-row">
-          <span class="balloon" aria-hidden="true">2</span>
-          <div class="bom-main">
-            <h3>Wall-E</h3>
-            <p class="bom-spec mono">1996 Subaru Outback · EV conversion · daily driver</p>
-          </div>
-          <p class="bom-desc">The second daily-driven conversion, and the test bed for a new custom dashboard and telematics.</p>
-          <p class="bom-tags mono">Battery systems · CAN bus · Dashboards · Telematics</p>
-        </li>
-        <li class="bom-row">
-          <span class="balloon" aria-hidden="true">3</span>
-          <div class="bom-main">
-            <h3>J1772 controller</h3>
-            <p class="bom-spec mono">Embedded hardware · prototype proven</p>
-          </div>
-          <p class="bom-desc">A ground-up EV charging controller built to the J1772 standard: pilot signaling, relay control and safety interlocks on custom hardware, tested on Rosie.</p>
-          <p class="bom-tags mono">Embedded C · Power electronics · CAD</p>
-        </li>
-        <li class="bom-row">
-          <span class="balloon" aria-hidden="true">4</span>
-          <div class="bom-main">
-            <h3>EV Engineering Lab</h3>
-            <p class="bom-spec mono">evengineeringlab.com</p>
-          </div>
-          <p class="bom-desc">EV engineering, on its own site.</p>
-          <p class="bom-tags mono"><a href="https://evengineeringlab.com" rel="noopener">evengineeringlab.com &#8599;</a></p>
-        </li>
-        <li class="bom-row">
-          <span class="balloon" aria-hidden="true">5</span>
-          <div class="bom-main">
-            <h3>Engineering consulting</h3>
-            <p class="bom-spec mono">Wilmoth Engineering, LLC · remote · project or retainer</p>
-          </div>
-          <p class="bom-desc">EV conversion planning, off-grid and solar electrical systems, circuit design, and iOS or embedded development, as a specialist or a full build partner.</p>
-          <p class="bom-tags mono"><a href="#contact">Get in touch</a></p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ APPS ============ -->
-  <section class="section apps" id="apps" aria-labelledby="apps-h">
-    <div class="wrap">
-      <header class="section-head">
-        <p class="kicker">Software</p>
-        <h2 id="apps-h">Apps</h2>
-        <p class="section-sub">Small, focused apps for iPhone, iPad and Mac. None of them need an account.</p>
-      </header>
-      <ul class="details">
-<!-- build:apps -->
-      <li class="detail" data-accent="hv">
-        <figure class="detail-fig">
-          <a class="detail-view" href="/apps/cannery/" tabindex="-1" aria-hidden="true"><img class="app-icon" src="/assets/cannery-icon-256.png" alt="" width="104" height="104" loading="lazy" decoding="async"></a>
-          <span class="detail-balloon" aria-hidden="true">A</span>
-          <figcaption class="detail-cap mono"><b>Detail A</b>Mac &amp; iPad</figcaption>
-        </figure>
-        <div class="detail-body">
-          <p class="detail-kind mono">CAN bus analyzer</p>
-          <h3 class="detail-name"><a href="/apps/cannery/">CANnery</a></h3>
-          <p class="detail-summary">A native CAN bus analyzer for Mac and iPad. Import ASC, BLF or CSV logs, load DBC files, and read every decoded signal as a chart or a raw trace.</p>
-          <p class="cell-label">Notes</p>
-          <ol class="detail-notes">
-            <li>Opens logs and traces, loads a DBC, decodes and charts signals.</li>
-            <li>Demo Bus runs locally so you can learn the layout on the device.</li>
-            <li>Plus adds live adapters, transmit, J1939, UDS, and export.</li>
-            <li>No account. Logs, DBC files and bus traffic stay on your device.</li>
-          </ol>
-          <p class="detail-xref mono"><a href="/#system">Drawn as U6 on the system drawing</a></p>
-          <p class="cell-label">Documents</p>
-          <ul class="detail-docs">
-            <li><a href="/apps/cannery/privacy">Privacy Policy</a><span class="mono">wilmoth.engineering/<wbr>apps/<wbr>cannery/<wbr>privacy</span></li>
-            <li><a href="/apps/cannery/support">Support</a><span class="mono">wilmoth.engineering/<wbr>apps/<wbr>cannery/<wbr>support</span></li>
-          </ul>
-          <p class="detail-store"><a class="btn btn-line" href="https://apps.apple.com/us/app/cannery/id6807928738" rel="noopener">App Store &#8599;</a></p>
-        </div>
-      </li>
-      <li class="detail" data-accent="film">
-        <figure class="detail-fig">
-          <a class="detail-view" href="/apps/snap-and-wind/" tabindex="-1" aria-hidden="true"><img class="app-icon" src="/assets/snap-and-wind-icon-256.png" alt="" width="104" height="104" loading="lazy" decoding="async"></a>
-          <span class="detail-balloon" aria-hidden="true">B</span>
-          <figcaption class="detail-cap mono"><b>Detail B</b>iPhone</figcaption>
-        </figure>
-        <div class="detail-body">
-          <p class="detail-kind mono">Film-roll camera</p>
-          <h3 class="detail-name"><a href="/apps/snap-and-wind/">Snap &amp; Wind</a></h3>
-          <p class="detail-summary">Shoot a roll, wait, then see. Snap &amp; Wind turns an iPhone into a film camera. Load a roll, take the shots, and wait for them to develop.</p>
-          <p class="cell-label">Notes</p>
-          <ol class="detail-notes">
-            <li>Load a roll, wind after every shot, and rewind at the end.</li>
-            <li>Photos come back developed after a wait. No peeking, no retakes.</li>
-            <li>A realistic camera body with tilt lighting, sounds and haptics.</li>
-            <li>Five color themes for the camera body.</li>
-          </ol>
-          
-          <p class="cell-label">Documents</p>
-          <ul class="detail-docs">
-            <li><a href="/apps/snap-and-wind/privacy">Privacy Policy</a><span class="mono">wilmoth.engineering/<wbr>apps/<wbr>snap-and-wind/<wbr>privacy</span></li>
-            <li><a href="/apps/snap-and-wind/terms">Terms of Use</a><span class="mono">wilmoth.engineering/<wbr>apps/<wbr>snap-and-wind/<wbr>terms</span></li>
-            <li><a href="/apps/snap-and-wind/support">Support</a><span class="mono">wilmoth.engineering/<wbr>apps/<wbr>snap-and-wind/<wbr>support</span></li>
-          </ul>
-          <p class="detail-store"><a class="btn btn-line" href="https://apps.apple.com/us/app/snap-wind/id6818291040" rel="noopener">App Store &#8599;</a></p>
-        </div>
-      </li>
-      <li class="detail" data-accent="pencil">
-        <figure class="detail-fig">
-          <a class="detail-view" href="/apps/doodle-a-day/" tabindex="-1" aria-hidden="true"><img class="app-icon" src="/assets/doodle-a-day-icon-256.png" alt="" width="104" height="104" loading="lazy" decoding="async"></a>
-          <span class="detail-balloon" aria-hidden="true">C</span>
-          <figcaption class="detail-cap mono"><b>Detail C</b>iPhone &amp; iPad</figcaption>
-        </figure>
-        <div class="detail-body">
-          <p class="detail-kind mono">Daily doodle journal</p>
-          <h3 class="detail-name"><a href="/apps/doodle-a-day/">Doodle A Day</a></h3>
-          <p class="detail-summary">One tiny drawing a day. A year later, a hand-drawn journal you'll love flipping back through.</p>
-          <p class="cell-label">Notes</p>
-          <ol class="detail-notes">
-            <li>Pencil and pen are free. Watercolor and brush come with Artist.</li>
-            <li>A daily mood, with a watercolor summary of the month. Artist adds a written mood reading.</li>
-            <li>Private iCloud sync between iPhone and iPad, plus widgets and sharing.</li>
-            <li>Artist is $2.99 once and removes ads.</li>
-          </ol>
-          
-          <p class="cell-label">Documents</p>
-          <ul class="detail-docs">
-            <li><a href="/apps/doodle-a-day/privacy">Privacy Policy</a><span class="mono">wilmoth.engineering/<wbr>apps/<wbr>doodle-a-day/<wbr>privacy</span></li>
-            <li><a href="/apps/doodle-a-day/terms">Terms of Service</a><span class="mono">wilmoth.engineering/<wbr>apps/<wbr>doodle-a-day/<wbr>terms</span></li>
-            <li><a href="/apps/doodle-a-day/support">Support</a><span class="mono">wilmoth.engineering/<wbr>apps/<wbr>doodle-a-day/<wbr>support</span></li>
-          </ul>
-          <p class="detail-store"><a class="btn btn-line" href="https://apps.apple.com/us/app/doodle-a-day/id6757352682" rel="noopener">App Store &#8599;</a></p>
-        </div>
-      </li>
-<!-- /build:apps -->
+    <section class="wrap home-apps" id="apps" aria-labelledby="apps-h">
+      <h2 class="sr-only" id="apps-h">Apps</h2>
+      <ul class="shelf">
+        <li><a href="/apps/cannery/">
+          <span class="shelf-head"><img class="app-icon" src="/assets/cannery-icon-256.png" alt="" width="60" height="60" decoding="async"><span><strong>CANnery</strong><span>CAN bus analyzer</span><span>Mac &amp; iPad</span></span></span>
+          <img class="shelf-shot" src="/assets/screens/cannery/live-1000.webp" width="2000" height="1250" alt="The CANnery window on a Mac: a signal list on the left, a line chart of engine speed, vehicle speed and coolant temperature in the middle, and a trace of CAN frames with their hex data below it." loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="/apps/doodle-a-day/">
+          <span class="shelf-head"><img class="app-icon" src="/assets/doodle-a-day-icon-256.png" alt="" width="60" height="60" decoding="async"><span><strong>Doodle A Day</strong><span>Daily doodle journal</span><span>iPhone &amp; iPad</span></span></span>
+          <img class="shelf-shot" src="/assets/screens/doodle-a-day/ipad-month-800.webp" width="1600" height="1200" alt="A month in Doodle A Day on iPad: a calendar where each day holds a small drawing on a colored square, among them a mushroom, a pumpkin, an umbrella and a cat." loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="/apps/snap-and-wind/">
+          <span class="shelf-head"><img class="app-icon" src="/assets/snap-and-wind-icon-256.png" alt="" width="60" height="60" decoding="async"><span><strong>Snap &amp; Wind</strong><span>Film-roll camera</span><span>iPhone</span></span></span>
+          <img class="shelf-shot" src="/assets/screens/snap-and-wind/camera-800.webp" width="1600" height="999" alt="The back of the Snap &amp; Wind camera: a yellow body with a small viewfinder, exposure dial, frame counter at 12, wind wheel and red shutter button." loading="lazy" decoding="async">
+        </a></li>
       </ul>
-    </div>
+      <p class="more"><a href="/apps/">What each app does, with App Store links</a></p>
+    </section>
+  </div>
+
+  <section class="wrap home-evs" id="evs" aria-labelledby="evs-h">
+    <header>
+      <h2 id="evs-h">Projects</h2>
+      <p class="lede">Two electric cars I own, maintain and drive daily, and the hardware I&rsquo;m building around them.</p>
+    </header>
+    <a class="ev-photo" href="/projects/#rosie">
+      <img src="/assets/projects/dsc06881-960.webp" srcset="/assets/projects/dsc06881-960.webp 640w, /assets/projects/dsc06881-1600.webp 1067w, /assets/projects/dsc06881-2400.webp 1600w, /assets/projects/dsc06881-3200.webp 2133w" sizes="(max-width: 860px) 92vw, 800px" width="2133" height="3200" alt="Rosie, a red 1978 VW Beetle convertible, parked in the rain at dusk with one headlight glaring, a skull lit orange behind the windshield and fog on the hills" loading="lazy" decoding="async">
+      <span><strong>Rosie</strong>1978 VW Beetle, electric</span>
+    </a>
+    <ul class="ev-list">
+      <li><a href="/projects/#wall-e"><strong>Wall-E</strong><span>1996 Subaru Outback, electric. The test bed for a custom dashboard and telematics.</span></a></li>
+      <li><a href="/projects/#j1772"><strong>J1772 controller</strong><span>A charge controller of my own design, prototype proven, tested on Rosie.</span></a></li>
+      <li><a href="/projects/#power-up"><strong>How Rosie powers up</strong><span>A step-by-step drawing, from key off to plugged in.</span></a></li>
+      <li><a href="/projects/#bench"><strong>A drive system in 3D</strong><span>Precharge it, drive it, charge it, and open the cases.</span></a></li>
+      <li><a href="/projects/#lab"><strong>EV Engineering Lab</strong><span>EV engineering, on its own site.</span></a></li>
+    </ul>
   </section>
 
-  <!-- ============ OFF THE BENCH ============ -->
-  <section class="section field" id="field" aria-labelledby="field-h">
-    <div class="wrap">
-      <header class="section-head">
-        <p class="kicker">Field notes</p>
-        <h2 id="field-h">Off the bench</h2>
-      </header>
-
-      <div class="field-grid">
-        <figure class="field-photo">
-          <img src="/assets/dsc06578-960.webp" width="960" height="640" alt="A mountain biker leaning into a turn on a dusty desert singletrack, with mesas and a blue sky behind." loading="lazy" decoding="async">
-          <figcaption class="mono">Photography · <a href="https://jacobwilmoth.com" rel="noopener">jacobwilmoth.com &#8599;</a></figcaption>
-        </figure>
-
-        <article class="note note-photo">
-          <svg class="note-glyph" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="13" width="38" height="26" rx="3"/><circle cx="24" cy="26" r="8"/><path d="M15 13l3-5h12l3 5"/></svg>
-          <h3>Photography</h3>
-          <p>Landscape and portrait work, plus a growing body of short-form cinematic video.</p>
-          <p class="mono"><a href="https://jacobwilmoth.com" rel="noopener">View the gallery &#8599;</a></p>
-        </article>
-
-        <article class="note note-ride">
-          <svg class="note-glyph note-profile" viewBox="0 0 120 40" aria-hidden="true" preserveAspectRatio="none"><path d="M0 34 L10 30 L18 31 L28 22 L36 24 L46 12 L54 15 L62 8 L70 14 L80 11 L90 20 L100 18 L110 26 L120 24"/></svg>
-          <h3>Mountain biking</h3>
-          <p>Riding in the Colorado mountains.</p>
-        </article>
-
-        <article class="note note-geo">
-          <svg class="note-glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30c8-3 14 2 22-1s12-3 18-1"/><path d="M4 37c8-3 14 2 22-1s12-3 18-1"/><path d="M4 44c8-3 14 2 22-1s12-3 18-1"/><path d="M14 23L30 7"/><path d="M25 5l8 8M27 4l-4 1 6 6 1-4"/></svg>
-          <h3>Prospecting &amp; geology</h3>
-          <p>Rockhounding, mining claims and reading the ground.</p>
-        </article>
-
-        <article class="note note-lab">
-          <svg class="note-glyph" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="10" rx="1.5"/><rect x="8" y="19" width="32" height="10" rx="1.5"/><rect x="8" y="32" width="32" height="10" rx="1.5"/><path d="M13 11h2M13 24h2M13 37h2M30 11h6M30 24h6M30 37h6"/></svg>
-          <h3>Homelab</h3>
-          <p>A Proxmox homelab and self-hosted services.</p>
-        </article>
+  <div class="wrap">
+    <section class="plain-section" id="consulting" aria-labelledby="consulting-h">
+      <h2 id="consulting-h">Consulting</h2>
+      <div>
+        <p class="lede">EV conversion planning, off-grid and solar electrical systems, circuit design, and iOS or embedded development, as a specialist or a full build partner.</p>
+        <p>Wilmoth Engineering, LLC works remotely, by project or on retainer.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ ABOUT: datasheet ============ -->
-  <section class="section about" id="about" aria-labelledby="about-h">
-    <div class="wrap about-grid">
-      <div class="about-copy">
-        <header class="section-head">
-          <p class="kicker">About</p>
-          <h2 id="about-h">One person, both halves</h2>
-        </header>
-        <p class="lede">I&rsquo;m an electrical engineer by trade and a photographer by obsession.</p>
-        <p>Days go to load calculations, wiring harnesses and firmware; the rest goes to lenses, light and motion. Wilmoth Engineering is where those two halves talk to each other: EV conversions that double as test beds, consulting work that gets documented like it matters, and a habit of shooting the process along the way.</p>
-        <p>Remote, with clients who need someone as comfortable in a schematic as behind a camera.</p>
+    <section class="plain-section" id="support" aria-labelledby="support-h">
+      <h2 id="support-h">Support</h2>
+      <div>
+        <p>Each app has its own support page. If that doesn&rsquo;t cover it, email and name the app.</p>
+        <ul>
+          <li><a href="/apps/cannery/support">CANnery support</a></li>
+          <li><a href="/apps/doodle-a-day/support">Doodle A Day support</a></li>
+          <li><a href="/apps/snap-and-wind/support">Snap &amp; Wind support</a></li>
+          <li><a href="/legal/">Privacy and terms</a></li>
+        </ul>
       </div>
+    </section>
 
-      <div class="datasheet" aria-labelledby="ds-h">
-        <div class="ds-head mono"><span>Datasheet</span><span>Wilmoth Engineering, LLC</span></div>
-        <h3 id="ds-h" class="ds-part">Jacob Wilmoth</h3>
-        <dl class="ds-table">
-          <div><dt>Type</dt><dd>Electrical engineer, photographer</dd></div>
-          <div><dt>Core functions</dt><dd>EV conversion systems, embedded firmware, iOS &amp; Mac apps</dd></div>
-          <div><dt>Interfaces</dt><dd>Schematic, CAN bus, code, camera, client</dd></div>
-          <div><dt>Package</dt><dd>Remote, project or retainer</dd></div>
-          <div><dt>Off-duty modes</dt><dd>Mountain biking, prospecting, homelab</dd></div>
-          <div><dt>Status</dt><dd><span class="ds-status">Taking projects</span></dd></div>
-        </dl>
+    <section class="plain-section" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <div>
+        <p><a class="big-mail" href="mailto:hello@wilmoth.engineering">hello@wilmoth.engineering</a></p>
+        <p class="muted">For consulting, say what you&rsquo;re building and where it is now.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section class="section contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap contact-inner">
-      <p class="kicker">Contact</p>
-      <h2 id="contact-h">Have a build in mind?</h2>
-      <p class="section-sub">EV conversions, off-grid electrical, embedded hardware, iOS apps, or a shoot. Tell me what you&rsquo;re working on.</p>
-      <a class="contact-email" href="mailto:hello@wilmoth.engineering">hello@wilmoth.engineering</a>
-      <p class="contact-note mono">Wilmoth Engineering, LLC · remote consulting, worldwide</p>
-    </div>
-  </section>
-
+    </section>
+  </div>
 </main>
 
-<!-- build:footer -->
-<footer class="colophon">
+<footer class="foot">
   <div class="wrap">
-    <div class="colophon-grid">
-      <div class="colophon-cell colophon-firm">
-        <p class="cell-label">Firm</p>
-        <p class="colophon-name">Wilmoth Engineering, LLC</p>
-        <p><a href="mailto:hello@wilmoth.engineering">hello@wilmoth.engineering</a></p>
-      </div>
-      <div class="colophon-cell colophon-dir">
-        <p class="cell-label">Apps · privacy, terms &amp; support</p>
-        <ul class="dir">
-          <li>
-            <a class="dir-app" href="/apps/cannery/">CANnery</a>
-            <span class="dir-docs"><a href="/apps/cannery/privacy">Privacy</a><a href="/apps/cannery/support">Support</a></span>
-          </li>
-          <li>
-            <a class="dir-app" href="/apps/snap-and-wind/">Snap &amp; Wind</a>
-            <span class="dir-docs"><a href="/apps/snap-and-wind/privacy">Privacy</a><a href="/apps/snap-and-wind/terms">Terms</a><a href="/apps/snap-and-wind/support">Support</a></span>
-          </li>
-          <li>
-            <a class="dir-app" href="/apps/doodle-a-day/">Doodle A Day</a>
-            <span class="dir-docs"><a href="/apps/doodle-a-day/privacy">Privacy</a><a href="/apps/doodle-a-day/terms">Terms</a><a href="/apps/doodle-a-day/support">Support</a></span>
-          </li>
+    <div class="foot-grid">
+      <p class="foot-firm"><svg viewBox="8 15 48 34" width="34" height="24" aria-hidden="true"><path d="M14 25V45L25 34L36 45H52M36 45V21H52M36 33H48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-dot" fill-rule="evenodd" d="M9 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM11.7 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0Z"/></svg><span>Wilmoth Engineering, LLC<br>Made by Jacob Wilmoth</span></p>
+      <div>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="/apps/cannery/">CANnery</a></li>
+          <li><a href="/apps/doodle-a-day/">Doodle A Day</a></li>
+          <li><a href="/apps/snap-and-wind/">Snap &amp; Wind</a></li>
         </ul>
       </div>
-      <div class="colophon-cell">
-        <p class="cell-label">Elsewhere</p>
-        <ul class="plain">
-          <li><a href="https://jacobwilmoth.com" rel="noopener">Photography · jacobwilmoth.com</a></li>
-          <li><a href="https://evengineeringlab.com" rel="noopener">EV Engineering Lab · evengineeringlab.com</a></li>
+      <div>
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="/projects/#rosie">Rosie</a></li>
+          <li><a href="/projects/#wall-e">Wall-E</a></li>
+          <li><a href="/projects/#j1772">J1772 controller</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="/#support">Support</a></li>
+          <li><a href="/legal/">Privacy and terms</a></li>
+          <li><a href="mailto:hello@wilmoth.engineering">hello@wilmoth.engineering</a></li>
         </ul>
       </div>
     </div>
-    <p class="colophon-copy">&copy; 2026 Wilmoth.Engineering. All rights reserved.</p>
+    <p class="foot-legal"><span>&copy; 2026 Wilmoth Engineering, LLC. All rights reserved.</span><a href="https://jacobwilmoth.com/">Photography by Jacob Wilmoth at jacobwilmoth.com</a></p>
   </div>
 </footer>
-<!-- /build:footer -->
-
-<script type="module" src="/js/system/index.js"></script>
 </body>
 </html>

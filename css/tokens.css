@@ -1,0 +1,54 @@
+/* The palette, type and spacing wilmoth.engineering and jacobwilmoth.com share.
+   It is the only file they share; each has its own layout, header and footer.
+   Canonical copy: css/tokens.css in the wilmoth.engineering repo. Edit it
+   there, then run tools/sync-tokens.sh. Do not edit the other copy. */
+:root {
+  color-scheme: dark;
+
+  /* surfaces: warm, matte, flat */
+  --bg: #0e0d0c;
+  --panel: #161412;
+  --raised: #1f1c19;
+  --line: #322d28;
+  --line-strong: #6e655b;   /* control outlines, 3:1 on --bg */
+
+  /* text */
+  --text: #e9e4da;
+  --muted: #a8a095;
+
+  /* the one accent: primary actions and high voltage */
+  --accent: #f2601d;
+  --accent-hover: #ff7a3c;
+  --on-accent: #0e0d0c;
+
+  /* type */
+  --sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'B612 Mono', ui-monospace, 'SF Mono', Menlo, monospace; /* values, IDs, metadata only */
+  --display-stretch: 100%;  /* each site sets its own: wide for the studio, narrow for Jacob */
+  --fs-display: clamp(2.5rem, 1.7rem + 3vw, 4.25rem);
+  --fs-h1: clamp(2.1rem, 1.6rem + 1.9vw, 3.25rem);
+  --fs-h2: clamp(1.5rem, 1.3rem + .8vw, 2rem);
+  --fs-h3: 1.1875rem;
+  --fs-lede: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+  --fs-body: 1.0625rem;
+  --fs-small: .9375rem;
+  --fs-mono: .8125rem;
+
+  /* spacing */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 72px; --s9: clamp(72px, 9vw, 120px);
+
+  /* layout */
+  --wrap: 1328px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --bar: 64px;
+  --hair: 1px solid var(--line);
+  --radius: 3px;
+
+  /* interface fades; the three.js scenes run their own motion */
+  --fade: 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fade: 0ms linear; }
+}
